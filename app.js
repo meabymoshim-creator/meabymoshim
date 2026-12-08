@@ -190,15 +190,15 @@ function ensureBagDrawer(){
 }
 function handleBagItemAction(e){
  const q=e.target.closest("[data-qty-change]");
- if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,item.qty+Number(q.dataset.qtyChange)));saveBag()}return}
+ if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,(Number(item.qty)||1)+Number(q.dataset.qtyChange)));saveBag()}return}
  const b=e.target.closest("[data-remove]");if(!b)return;
  bag=bag.filter(x=>!(x.id===Number(b.dataset.remove)&&x.size===b.dataset.size&&(x.color||"")===b.dataset.color));saveBag();
 }
 function addToBag(product,size,color,quantity){
  if(!product||!size)return;
  const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));
- if(found)found.qty+=Math.max(1,Number(quantity)||1);
- else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.max(1,Number(quantity)||1)});
+ if(found)found.qty=Math.min(20,Math.max(1,Number(found.qty)||1)+Math.max(1,Number(quantity)||1));
+ else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.min(20,Math.max(1,Number(quantity)||1))});
  saveBag();closeQuick();openBag();
 }
 function renderBag(){
@@ -249,7 +249,7 @@ window.setTimeout(()=>heroHost?.classList.add("mea-media-ready"),1800);
 $$("[data-experience]").forEach(btn=>btn.addEventListener("click",()=>{$$("[data-experience]").forEach(x=>x.classList.toggle("active",x===btn));document.body.classList.toggle("mea-experience",btn.dataset.experience==="mea");localStorage.setItem("meaExperience",btn.dataset.experience)}));
 if(localStorage.getItem("meaExperience")==="mea"){$(".experience-option[data-experience='mea']")?.classList.add("active");document.body.classList.add("mea-experience");$(".experience-option[data-experience='classic']")?.classList.remove("active")}
 /* Newsletter: validates and opens a pre-addressed email so the request can be sent without a third-party service. */
-$("#newsletter-form")?.addEventListener("submit",e=>{e.preventDefault();const input=$("#newsletter-email"),note=$("#newsletter-note");if(!input?.checkValidity()){input?.reportValidity();return}const email=input.value.trim();if(note)note.textContent="Your email is ready to send. Your mail app will open to complete the subscription.";window.location.href="mailto:hello@moshimenterprise.in?subject=MEA%20Newsletter%20Subscription&body=Please%20add%20this%20email%20to%20the%20MEA%20newsletter:%20"+encodeURIComponent(email);});
+$("#newsletter-form")?.addEventListener("submit",e=>{e.preventDefault();const input=$("#newsletter-email"),note=$("#newsletter-note");if(!input?.checkValidity()){input?.reportValidity();return}const email=input.value.trim();if(note)note.textContent="Your email is ready to send. Your mail app will open to complete the subscription.";window.location.href="mailto:meabymoshim@gmail.com?subject=MEA%20Newsletter%20Subscription&body=Please%20add%20this%20email%20to%20the%20MEA%20newsletter:%20"+encodeURIComponent(email);});
 /* Product gallery supports touch, trackpad and mouse-wheel horizontal movement. */
 productGrid?.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){productGrid.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 /* First render */
