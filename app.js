@@ -27,7 +27,7 @@ if(!Array.isArray(categories)||!categories.length)categories=["Bras","Panties","
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rates={INR:1,USD:.012,GBP:.0095,EUR:.011};
 const symbols={INR:"₹",USD:"$",GBP:"£",EUR:"€"};
-let currency=localStorage.getItem("meaCurrency")||"INR";if(!symbols[currency])currency="INR";
+let currency="INR";localStorage.setItem("meaCurrency","INR");
 const requestedCategory=new URLSearchParams(location.search).get("category");
 let activeFilter=categories.includes(requestedCategory)?requestedCategory:"All";
 let activeProduct=null,activeDetailColor="",bag=[],productAutoScrollTimer=null;
