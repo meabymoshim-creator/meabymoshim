@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMeaOwner() {
+      return request.auth != null
+        && request.auth.token.email == "meabymoshim@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /site/catalogue {
+      allow read: if true;
+      allow write: if isMeaOwner();
+    }
+
+    match /customers/{customerId} {
+      allow create, read, update: if request.auth != null && request.auth.uid == customerId;
+      allow delete: if isMeaOwner();
+
+      match /orders/{orderId} {
+        allow create: if request.auth != null
+          && request.auth.uid == customerId
+          && request.resource.data.uid == customerId;
+        allow read: if (request.auth != null && request.auth.uid == customerId) || isMeaOwner();
+        allow update, delete: if isMeaOwner();
+      }
+    }
+  }
+}
