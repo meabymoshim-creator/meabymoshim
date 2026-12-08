@@ -1203,13 +1203,6 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
 
 
 
-.mea-footer .footer-columns,
-.mea-footer .footer-columns h3,
-.mea-footer .footer-columns a,
-.mea-footer .footer-bottom,
-.mea-footer .footer-bottom *{
-  font-size:18px!important;
-}
 .mea-header-actions .search-toggle svg,
 .mea-header-actions .header-profile-link svg{
   width:30px!important;
@@ -1218,14 +1211,7 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
   max-height:30px!important;
 }
 @media(max-width:700px){
-  .mea-footer .footer-columns,
-  .mea-footer .footer-columns h3,
-  .mea-footer .footer-columns a,
-  .mea-footer .footer-bottom,
-  .mea-footer .footer-bottom *{
-    font-size:16px!important;
-  }
-  .mea-header-actions .search-toggle svg,
+.mea-header-actions .search-toggle svg,
   .mea-header-actions .header-profile-link svg{
     width:30px!important;
     height:30px!important;
@@ -1334,3 +1320,6 @@ body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-wid
 body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;}
 @media(max-width:700px){body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-width:none;aspect-ratio:4/5;height:auto;}}
 
+
+/* Footer navigation links match the header text links: 9px. */
+.mea-footer .footer-columns a{font:500 9px var(--mea-sans)!important;letter-spacing:.11em!important;}
