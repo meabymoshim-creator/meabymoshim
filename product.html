@@ -94,6 +94,21 @@ html body.product-detail-page-body #product-detail .detail-gallery .detail-photo
 html body.product-detail-page-body #product-detail .detail-gallery .detail-photo img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;margin:0 auto!important;padding:0!important}
 @media(max-width:760px){html body.product-detail-page-body #product-detail .detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}html body.product-detail-page-body #product-detail .detail-gallery .detail-photo{aspect-ratio:4/5!important}}
 </style>
+
+<style id="mea-product-gallery-upgrade">
+/* Editorial product gallery with a large hero image and selectable thumbnails. */
+html body.product-detail-page-body #product-detail .detail-gallery{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important}
+html body.product-detail-page-body #product-detail .detail-gallery .detail-photo{position:relative!important;display:flex!important;width:100%!important;aspect-ratio:4/5!important;min-height:0!important;height:auto!important;overflow:hidden!important;background:#f4f4f2!important;cursor:zoom-in!important}
+html body.product-detail-page-body #product-detail .detail-gallery .detail-photo .detail-main-image{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+html body.product-detail-page-body #product-detail .detail-image-hint{position:absolute;right:13px;bottom:13px;padding:8px 10px;background:#ffffffd9;color:#222;font:500 8px/1 Arial,sans-serif;letter-spacing:.12em;pointer-events:none}
+html body.product-detail-page-body #product-detail .detail-gallery-thumbnails{display:flex!important;gap:9px!important;overflow-x:auto!important;padding:1px 1px 7px!important;scrollbar-width:thin!important}
+html body.product-detail-page-body #product-detail .detail-gallery-thumb{flex:0 0 76px!important;width:76px!important;height:94px!important;padding:0!important;border:1px solid transparent!important;background:#f4f4f2!important;cursor:pointer!important;overflow:hidden!important;opacity:.72!important;transition:opacity .2s,border-color .2s!important}
+html body.product-detail-page-body #product-detail .detail-gallery-thumb.active{border-color:#111!important;opacity:1!important}
+html body.product-detail-page-body #product-detail .detail-gallery-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+html body.product-detail-page-body #product-detail .detail-gallery-empty{padding:70px 20px;text-align:center;background:#f4f4f2;color:#777;font:11px Arial,sans-serif}
+@media(min-width:851px){html body.product-detail-page-body #product-detail .detail-information{position:sticky!important;top:110px!important}}
+@media(max-width:850px){html body.product-detail-page-body #product-detail .detail-gallery{gap:8px!important}html body.product-detail-page-body #product-detail .detail-gallery-thumb{flex-basis:66px!important;width:66px!important;height:82px!important}}
+</style>
 </head>
 <body class="mea-editorial product-detail-page-body">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
