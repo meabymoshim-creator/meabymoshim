@@ -1044,3 +1044,11 @@ body.product-detail-page-body .detail-lightbox-count{bottom:17px}
 .mea-header-actions .header-profile-link svg{display:block;width:23px;height:23px;fill:currentColor;stroke:none}
 .mea-header-actions .header-profile-link:after{display:none}
 @media(max-width:640px){.mea-header-actions{gap:10px}.mea-header-actions .bag-toggle svg{width:24px;height:24px}.mea-header-actions .header-profile-link{width:27px;height:30px}.mea-header-actions .header-profile-link svg{width:22px;height:22px}}
+
+
+/* Launch image standard: every MEA product tile and gallery frame is portrait 4:5. */
+.product-image{aspect-ratio:4/5!important;height:auto!important}
+.product-image img{width:100%;height:100%;object-fit:cover}
+body.product-detail-page-body .detail-gallery .detail-photo,
+body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5!important;overflow:hidden}
+body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;height:100%;object-fit:cover}
