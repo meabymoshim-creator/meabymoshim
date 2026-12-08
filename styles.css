@@ -1277,3 +1277,18 @@ footer small{
 .mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .header-profile-link{
   color:#f5f2ed!important;
 }
+
+
+/* Correct footer sizing for MEA's actual footer markup. */
+.mea-footer .footer-columns h3,
+.mea-footer .footer-columns a,
+.mea-footer .footer-bottom{
+  font-size:18px!important;
+}
+@media(max-width:700px){
+  .mea-footer .footer-columns h3,
+  .mea-footer .footer-columns a,
+  .mea-footer .footer-bottom{
+    font-size:16px!important;
+  }
+}
