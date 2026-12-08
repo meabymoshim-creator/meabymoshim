@@ -1325,3 +1325,32 @@ footer small{
     max-height:30px!important;
   }
 }
+
+
+/* Match Search and Profile scroll-colour transition exactly to the Bag icon. */
+.mea-header .mea-header-actions .bag-toggle,
+.mea-header .mea-header-actions .search-toggle,
+.mea-header .mea-header-actions .header-profile-link{
+  transition:color .35s ease!important;
+}
+.mea-header:not(.is-scrolled) .mea-header-actions .bag-toggle,
+.mea-header:not(.is-scrolled) .mea-header-actions .search-toggle,
+.mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link{
+  color:#fff!important;
+}
+.mea-header.is-scrolled .mea-header-actions .bag-toggle,
+.mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#000!important;
+}
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .bag-toggle,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#f5f2ed!important;
+}
+.mea-header .mea-header-actions .search-toggle svg,
+.mea-header .mea-header-actions .header-profile-link svg{
+  transition:stroke .35s ease,fill .35s ease!important;
+}
+.mea-header .mea-header-actions .search-toggle svg{stroke:currentColor!important}
+.mea-header .mea-header-actions .header-profile-link svg{fill:currentColor!important}
