@@ -1394,3 +1394,40 @@ body.mea-editorial footer.mea-footer .footer-bottom *{
     font-size:16px!important;
   }
 }
+
+
+/* FINAL FIX: footer uses the same measured font size as the MEA navigation. */
+body.mea-editorial footer.mea-footer .footer-columns h3,
+body.mea-editorial footer.mea-footer .footer-columns a,
+body.mea-editorial footer.mea-footer .footer-bottom,
+body.mea-editorial footer.mea-footer .footer-bottom *{
+  font-size:10px!important;
+  line-height:1.5!important;
+}
+
+/* All three header icons share one scroll colour transition and the same states. */
+.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .bag-toggle,
+.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .search-toggle,
+.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link{
+  color:#fff!important;
+  transition:color .35s ease!important;
+}
+.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .bag-toggle,
+.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#000!important;
+  transition:color .35s ease!important;
+}
+.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .bag-toggle,
+.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#f5f2ed!important;
+}
+.mea-editorial .site-header.mea-header .mea-header-actions .search-toggle svg{
+  stroke:currentColor!important;
+  transition:stroke .35s ease!important;
+}
+.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-link svg{
+  fill:currentColor!important;
+  transition:fill .35s ease!important;
+}
