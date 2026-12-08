@@ -1375,3 +1375,22 @@ body.mea-editorial footer.mea-footer .footer-bottom *{
     line-height:1.5!important;
   }
 }
+
+
+/* Match every footer text size exactly to the navigation text size. */
+body.mea-editorial footer.mea-footer .footer-columns,
+body.mea-editorial footer.mea-footer .footer-columns h3,
+body.mea-editorial footer.mea-footer .footer-columns a,
+body.mea-editorial footer.mea-footer .footer-bottom,
+body.mea-editorial footer.mea-footer .footer-bottom *{
+  font-size:18px!important;
+}
+@media(max-width:700px){
+  body.mea-editorial footer.mea-footer .footer-columns,
+  body.mea-editorial footer.mea-footer .footer-columns h3,
+  body.mea-editorial footer.mea-footer .footer-columns a,
+  body.mea-editorial footer.mea-footer .footer-bottom,
+  body.mea-editorial footer.mea-footer .footer-bottom *{
+    font-size:16px!important;
+  }
+}
