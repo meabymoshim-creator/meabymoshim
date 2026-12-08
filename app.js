@@ -188,9 +188,10 @@ function handleBagItemAction(e){
 function addToBag(product,size,color,quantity){
  if(!product)return;
  if(!Array.isArray(product.sizes)||!product.sizes.includes(size)){toast("Please choose a valid size.");return;}
- const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));
- if(found)found.qty=Math.min(20,Math.max(1,Number(found.qty)||1)+Math.max(1,Number(quantity)||1));
- else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.min(20,Math.max(1,Number(quantity)||1))});
+ const snapshot={productName:product.name,productPrice:Number(product.price)||0,productImage:(product.colorImages&&product.colorImages[color])||product.image||""};
+ const found=bag.find(x=>String(x.id)===String(product.id)&&x.size===size&&(x.color||"")===(color||""));
+ if(found){found.qty=Math.min(20,Math.max(1,Number(found.qty)||1)+Math.max(1,Number(quantity)||1));Object.assign(found,snapshot)}
+ else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.min(20,Math.max(1,Number(quantity)||1)),...snapshot});
  saveBag();closeQuick();openBag();
 }
 function renderBag(){
