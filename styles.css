@@ -1356,47 +1356,6 @@ footer small{
 .mea-header .mea-header-actions .header-profile-link svg{fill:currentColor!important}
 
 
-/* Footer typography: visibly larger and consistent across every footer text element. */
-body.mea-editorial footer.mea-footer .footer-columns,
-body.mea-editorial footer.mea-footer .footer-columns h3,
-body.mea-editorial footer.mea-footer .footer-columns a,
-body.mea-editorial footer.mea-footer .footer-bottom,
-body.mea-editorial footer.mea-footer .footer-bottom *{
-  font-size:20px!important;
-  line-height:1.5!important;
-}
-@media(max-width:700px){
-  body.mea-editorial footer.mea-footer .footer-columns,
-  body.mea-editorial footer.mea-footer .footer-columns h3,
-  body.mea-editorial footer.mea-footer .footer-columns a,
-  body.mea-editorial footer.mea-footer .footer-bottom,
-  body.mea-editorial footer.mea-footer .footer-bottom *{
-    font-size:18px!important;
-    line-height:1.5!important;
-  }
-}
-
-
-/* Match every footer text size exactly to the navigation text size. */
-body.mea-editorial footer.mea-footer .footer-columns,
-body.mea-editorial footer.mea-footer .footer-columns h3,
-body.mea-editorial footer.mea-footer .footer-columns a,
-body.mea-editorial footer.mea-footer .footer-bottom,
-body.mea-editorial footer.mea-footer .footer-bottom *{
-  font-size:18px!important;
-}
-@media(max-width:700px){
-  body.mea-editorial footer.mea-footer .footer-columns,
-  body.mea-editorial footer.mea-footer .footer-columns h3,
-  body.mea-editorial footer.mea-footer .footer-columns a,
-  body.mea-editorial footer.mea-footer .footer-bottom,
-  body.mea-editorial footer.mea-footer .footer-bottom *{
-    font-size:16px!important;
-  }
-}
-
-
-
 /* All three header icons share one scroll colour transition and the same states. */
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .bag-toggle,
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .search-toggle,
@@ -1424,23 +1383,6 @@ body.mea-editorial footer.mea-footer .footer-bottom *{
   transition:fill .35s ease!important;
 }
 
-
-/* Launch-day correction: footer copy must be clearly readable. */
-body.mea-editorial footer.mea-footer .footer-columns h3,
-body.mea-editorial footer.mea-footer .footer-columns a,
-body.mea-editorial footer.mea-footer .footer-bottom,
-body.mea-editorial footer.mea-footer .footer-bottom *{
-  font-size:18px!important;
-  line-height:1.5!important;
-}
-@media(max-width:700px){
-  body.mea-editorial footer.mea-footer .footer-columns h3,
-  body.mea-editorial footer.mea-footer .footer-columns a,
-  body.mea-editorial footer.mea-footer .footer-bottom,
-  body.mea-editorial footer.mea-footer .footer-bottom *{
-    font-size:16px!important;
-  }
-}
 
 /* Profile SVG inherits the same scroll-state colour as the other header icons. */
 body.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-link{color:inherit!important;transition:color .35s ease!important}
@@ -1484,33 +1426,15 @@ body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-wid
 body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;}
 @media(max-width:700px){body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-width:none;aspect-ratio:4/5;height:auto;}}
 
-
-/* DEFINITIVE footer font override: match the 18px desktop navigation size. */
-.mea-footer,
-.mea-footer .footer-columns,
-.mea-footer .footer-columns h3,
-.mea-footer .footer-columns a,
-.mea-footer .footer-bottom,
-.mea-footer .footer-bottom *{
-  font-family:var(--mea-sans,Arial,sans-serif)!important;
-  font-size:18px!important;
-  line-height:1.5!important;
+/* Single authoritative storefront footer typography rule. */
+body.mea-editorial footer.mea-footer,
+body.mea-editorial footer.mea-footer * {
+  font-size: 18px !important;
+  line-height: 1.5 !important;
 }
-
-
-/* Definitive footer fix: match navigation sizing and override legacy 10px rules. */
-body.mea-editorial footer.mea-footer .footer-columns,
-body.mea-editorial footer.mea-footer .footer-columns *,
-body.mea-editorial footer.mea-footer .footer-bottom,
-body.mea-editorial footer.mea-footer .footer-bottom *{
-  font-size:18px!important;
-  line-height:1.5!important;
-}
-@media(max-width:700px){
-  body.mea-editorial footer.mea-footer .footer-columns,
-  body.mea-editorial footer.mea-footer .footer-columns *,
-  body.mea-editorial footer.mea-footer .footer-bottom,
-  body.mea-editorial footer.mea-footer .footer-bottom *{
-    font-size:16px!important;
+@media (max-width: 700px) {
+  body.mea-editorial footer.mea-footer,
+  body.mea-editorial footer.mea-footer * {
+    font-size: 16px !important;
   }
 }
