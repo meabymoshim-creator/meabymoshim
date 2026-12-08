@@ -1354,3 +1354,24 @@ footer small{
 }
 .mea-header .mea-header-actions .search-toggle svg{stroke:currentColor!important}
 .mea-header .mea-header-actions .header-profile-link svg{fill:currentColor!important}
+
+
+/* Footer typography: visibly larger and consistent across every footer text element. */
+body.mea-editorial footer.mea-footer .footer-columns,
+body.mea-editorial footer.mea-footer .footer-columns h3,
+body.mea-editorial footer.mea-footer .footer-columns a,
+body.mea-editorial footer.mea-footer .footer-bottom,
+body.mea-editorial footer.mea-footer .footer-bottom *{
+  font-size:20px!important;
+  line-height:1.5!important;
+}
+@media(max-width:700px){
+  body.mea-editorial footer.mea-footer .footer-columns,
+  body.mea-editorial footer.mea-footer .footer-columns h3,
+  body.mea-editorial footer.mea-footer .footer-columns a,
+  body.mea-editorial footer.mea-footer .footer-bottom,
+  body.mea-editorial footer.mea-footer .footer-bottom *{
+    font-size:18px!important;
+    line-height:1.5!important;
+  }
+}
