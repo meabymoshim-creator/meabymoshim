@@ -142,7 +142,7 @@ function renderProductDetail(){
  const moveLightbox=step=>openLightbox(lightboxIndex+step);
  const chooseColour=c=>{activeDetailColor=c;const label=$("#detail-colour-label");if(label)label.textContent=c;host.querySelectorAll("[data-detail-colour]").forEach(b=>{const on=b.dataset.detailColour===c;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});currentPhotos=photosForColor(c);activeGalleryIndex=0;if(gallery)gallery.innerHTML=galleryMarkup(currentPhotos,c)};
  const selected=()=>{const size=sizeSelect?.value||"";if(!sizes.length){toast("This product has no sizes set yet. Please contact MEA.");return null}if(!size){toast("Please choose a size first");sizeSelect?.focus();return null}return {size,color:activeDetailColor||p.color||"",qty:qty()}};
- host.addEventListener("click",e=>{
+ host.onclick=e=>{
   const colour=e.target.closest("[data-detail-colour]");if(colour){chooseColour(colour.dataset.detailColour);return}
   const size=e.target.closest("[data-detail-size]");if(size){if(sizeSelect)sizeSelect.value=size.dataset.detailSize;host.querySelectorAll("[data-detail-size]").forEach(b=>{const on=b===size;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});return}
   const thumb=e.target.closest("[data-gallery-index]");if(thumb){const i=Number(thumb.dataset.galleryIndex),main=gallery?.querySelector(".detail-main-image");if(main&&currentPhotos[i]){activeGalleryIndex=i;main.src=currentPhotos[i];main.alt=p.name+" — "+(activeDetailColor||"")+" — view "+(i+1);gallery.querySelectorAll("[data-gallery-index]").forEach(b=>{const on=b===thumb;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))})}return}
@@ -151,7 +151,7 @@ function renderProductDetail(){
   if(e.target.closest("#detail-qty-plus")){setQty(qty()+1);return}
   if(e.target.closest("#detail-add")){const v=selected();if(v)addToBag(p,v.size,v.color,v.qty);return}
   if(e.target.closest("#detail-buy")){const v=selected();if(!v)return;localStorage.setItem("meaBuyNow",JSON.stringify({id:p.id,size:v.size,color:v.color,qty:v.qty,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[v.color])||p.image,oldPrice:p.oldPrice||0}));location.href="checkout.html?mode=buy-now"}
- });
+ };
  sizeSelect?.addEventListener("change",()=>host.querySelectorAll("[data-detail-size]").forEach(b=>{const on=b.dataset.detailSize===sizeSelect.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}));
  qtyInput?.addEventListener("change",()=>setQty(qtyInput.value));
  qtyInput?.addEventListener("input",()=>{if(Number(qtyInput.value)>20)setQty(20)});
