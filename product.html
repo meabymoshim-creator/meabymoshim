@@ -175,6 +175,20 @@ html body.product-detail-page-body #detail-lightbox .detail-lightbox-next:hover{
  html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{right:max(10px,env(safe-area-inset-right))!important}
 }
 </style>
+<style id="mea-size-guide-interaction">
+body.product-detail-page-body .detail-size-guide{border:0;background:transparent;color:#111;padding:0;text-decoration:underline;text-underline-offset:3px;font:500 10px var(--mea-sans,"Manrope",Arial,sans-serif);cursor:pointer}
+body.product-detail-page-body .detail-size-guide-modal{display:none;position:fixed;inset:0;z-index:100010;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62)}
+body.product-detail-page-body .detail-size-guide-modal.open{display:flex}
+body.product-detail-page-body .detail-size-guide-card{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;padding:38px 34px;background:#fff;color:#111;box-shadow:0 20px 70px #0003;font:13px/1.8 var(--mea-sans,"Manrope",Arial,sans-serif)}
+body.product-detail-page-body .detail-size-guide-card h2{margin:6px 0 14px;font:500 34px/1.1 var(--mea-serif,"Playfair Display",Georgia,serif)}
+body.product-detail-page-body .detail-size-guide-card ol{padding-left:20px}
+body.product-detail-page-body .detail-size-guide-card li{padding:0 0 10px}
+body.product-detail-page-body .detail-size-guide-kicker{font-size:9px;letter-spacing:.18em;color:#777}
+body.product-detail-page-body .detail-size-guide-note{padding-top:12px;border-top:1px solid #e5e5e5;color:#555;font-size:11px}
+body.product-detail-page-body .detail-size-guide-note a{color:#111;text-decoration:underline}
+body.product-detail-page-body .detail-size-guide-close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;background:transparent;color:#111;font-size:26px;cursor:pointer}
+@media(max-width:600px){body.product-detail-page-body .detail-size-guide-card{padding:34px 22px 26px}}
+</style>
 </head>
 <body class="mea-editorial product-detail-page-body">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
