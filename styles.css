@@ -1097,3 +1097,20 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
  .mea-header .mea-header-actions .header-profile-link svg{width:27px!important;height:27px!important}
  .mea-header .mea-header-actions .search-toggle{width:30px!important;height:34px!important}
 }
+
+
+/* Slightly larger shopping bag icon, keeping profile and search balanced. */
+.mea-header .mea-header-actions .bag-toggle{
+  width:44px!important;height:44px!important;min-width:44px!important;
+}
+.mea-header .mea-header-actions .bag-toggle svg{
+  width:34px!important;height:34px!important;stroke-width:1.75!important;
+}
+@media(max-width:700px){
+  .mea-header .mea-header-actions .bag-toggle{
+    width:40px!important;height:42px!important;min-width:40px!important;
+  }
+  .mea-header .mea-header-actions .bag-toggle svg{
+    width:32px!important;height:32px!important;
+  }
+}
