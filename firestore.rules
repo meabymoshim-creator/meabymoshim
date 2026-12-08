@@ -19,7 +19,21 @@ service cloud.firestore {
       match /orders/{orderId} {
         allow create: if request.auth != null
           && request.auth.uid == customerId
-          && request.resource.data.uid == customerId;
+          && request.resource.data.uid == customerId
+          && request.resource.data.status == "New"
+          && request.resource.data.paymentMethod == "Cash on Delivery"
+          && request.resource.data.total is number
+          && request.resource.data.total >= 0
+          && request.resource.data.items is list
+          && request.resource.data.items.size() > 0
+          && request.resource.data.items.size() <= 30
+          && request.resource.data.customer is map
+          && request.resource.data.customer.name is string
+          && request.resource.data.customer.phone is string
+          && request.resource.data.customer.address is string
+          && request.resource.data.customer.city is string
+          && request.resource.data.customer.pincode is string
+          && request.resource.data.customer.state is string;
         allow read: if (request.auth != null && request.auth.uid == customerId) || isMeaOwner();
         allow update, delete: if isMeaOwner();
       }
