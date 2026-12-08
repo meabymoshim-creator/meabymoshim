@@ -3,7 +3,8 @@
 const $=s=>document.querySelector(s),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const note=(s,t)=>{const e=$(s);if(e)e.textContent=t};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
-try{if(window.MEACLOUD?.refresh)await window.MEACLOUD.refresh()}catch(error){console.warn("MEA catalogue refresh before checkout:",error.message||error)}
+/* Read the already-loaded local bag immediately. Checkout must not wait for a
+   remote catalogue refresh before showing products saved in the customer's bag. */
 const products=(()=>{try{return JSON.parse(localStorage.getItem("meaProducts")||"[]")}catch(_){return []}})();
 const buyNow=(()=>{try{return JSON.parse(localStorage.getItem("meaBuyNow")||"null")}catch(_){return null}})();
 const bag=(()=>{try{return JSON.parse(localStorage.getItem("moshimBag")||"[]")}catch(_){return []}})();
