@@ -1035,3 +1035,12 @@ body.product-detail-page-body .detail-lightbox-count{bottom:17px}
 .mea-header-actions .bag-toggle,.mea-header-actions .search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:0;position:relative;min-width:28px;padding:6px;color:inherit}
 .mea-header-actions .bag-toggle svg,.mea-header-actions .search-toggle svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .mea-header-actions .bag-toggle #bag-count{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;margin-left:3px;font-size:10px;line-height:1}
+
+
+/* Header shopping bag + customer profile actions */
+.mea-header-actions .bag-toggle{min-width:34px;padding:5px 2px}
+.mea-header-actions .bag-toggle svg{width:25px;height:25px;stroke-width:1.65}
+.mea-header-actions .header-profile-link{display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;margin-left:2px;color:inherit;flex:0 0 auto}
+.mea-header-actions .header-profile-link svg{display:block;width:23px;height:23px;fill:currentColor;stroke:none}
+.mea-header-actions .header-profile-link:after{display:none}
+@media(max-width:640px){.mea-header-actions{gap:10px}.mea-header-actions .bag-toggle svg{width:24px;height:24px}.mea-header-actions .header-profile-link{width:27px;height:30px}.mea-header-actions .header-profile-link svg{width:22px;height:22px}}
