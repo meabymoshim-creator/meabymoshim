@@ -1252,3 +1252,28 @@ footer small{
     font-size:16px!important;
   }
 }
+
+
+/* Keep search and customer icons in sync with the bag icon through header scroll states. */
+.mea-header .mea-header-actions .search-toggle,
+.mea-header .mea-header-actions .header-profile-link{
+  color:inherit!important;
+}
+.mea-header .mea-header-actions .search-toggle svg{
+  stroke:currentColor!important;
+}
+.mea-header .mea-header-actions .header-profile-link svg{
+  fill:currentColor!important;
+}
+.mea-editorial .mea-header:not(.is-scrolled) .mea-header-actions .search-toggle,
+.mea-editorial .mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link{
+  color:#fff!important;
+}
+.mea-editorial .mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-editorial .mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#000!important;
+}
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .search-toggle,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-header-actions .header-profile-link{
+  color:#f5f2ed!important;
+}
