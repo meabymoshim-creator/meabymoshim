@@ -1323,3 +1323,39 @@ body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;
 
 /* Footer navigation links match the header text links: 9px. */
 .mea-footer .footer-columns a{font:500 9px var(--mea-sans)!important;letter-spacing:.11em!important;}
+
+
+/* Keep search, customer and bag icons locked to the header scroll colour. */
+body.mea-editorial .site-header.mea-header .mea-header-actions .search-toggle,
+body.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-link,
+body.mea-editorial .site-header.mea-header .mea-header-actions .bag-toggle{
+  color:inherit!important;
+  transition:color .35s ease!important;
+}
+body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .search-toggle,
+body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link,
+body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .bag-toggle{
+  color:#fff!important;
+}
+body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .search-toggle,
+body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link,
+body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .bag-toggle{
+  color:#000!important;
+}
+body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .search-toggle,
+body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link,
+body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .bag-toggle{
+  color:#f5f2ed!important;
+}
+body.mea-editorial .site-header.mea-header .mea-header-actions .search-toggle svg{
+  stroke:currentColor!important;
+  transition:stroke .35s ease!important;
+}
+body.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-link svg{
+  fill:currentColor!important;
+  transition:fill .35s ease!important;
+}
+body.mea-editorial .site-header.mea-header .mea-header-actions .bag-toggle svg{
+  stroke:currentColor!important;
+  transition:stroke .35s ease!important;
+}
