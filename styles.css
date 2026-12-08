@@ -790,7 +790,7 @@ body.product-detail-page-body .detail-quantity{display:flex;align-items:center;j
 body.product-detail-page-body .quantity-control{border:1px solid #ccc;width:118px;height:39px;justify-content:space-between}
 body.product-detail-page-body .quantity-control button{width:36px;height:37px;color:#111}
 body.product-detail-page-body .quantity-control input{width:38px;color:#111}
-body.product-detail-page-body .detail-stock-note{margin:0 0 17px;color:#666;font:400 11px var(--mea-sans,"Manrope",Arial,sans-serif}
+body.product-detail-page-body .detail-stock-note{margin:0 0 17px;color:#666;font:400 11px var(--mea-sans,"Manrope",Arial,sans-serif)}
 body.product-detail-page-body .detail-actions{display:grid;gap:9px}
 body.product-detail-page-body .detail-actions .checkout-btn{
  min-height:51px;border:1px solid #000!important;background:#000!important;color:#fff!important;
@@ -798,7 +798,7 @@ body.product-detail-page-body .detail-actions .checkout-btn{
 }
 body.product-detail-page-body .detail-actions .buy-now-btn{background:#fff!important;color:#000!important}
 body.product-detail-page-body .detail-note{margin:17px 0;color:#777;font:400 10px/1.7 var(--mea-sans,"Manrope",Arial,sans-serif);letter-spacing:.02em;text-transform:none}
-body.product-detail-page-body .detail-back{margin-top:20px;color:#333;border-color:#999;font:500 9px var(--mea-sans,"Manrope",Arial,sans-serif}
+body.product-detail-page-body .detail-back{margin-top:20px;color:#333;border-color:#999;font:500 9px var(--mea-sans,"Manrope",Arial,sans-serif)}
 @media(max-width:850px){
  body.product-detail-page-body .product-detail-page{padding:104px 0 65px}
  body.product-detail-page-body .product-detail-section{max-width:none}
