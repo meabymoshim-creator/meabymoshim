@@ -1,0 +1,32 @@
+name: MEA site validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          set -e
+          for file in *.js; do
+            node --check "$file"
+          done
+      - name: Parse HTML and CSS
+        run: |
+          set -e
+          npx --yes prettier@3 --parser html index.html about.html account.html admin.html checkout.html collection.html product.html privacy.html shipping-returns.html terms.html manage.html > /dev/null
+          npx --yes prettier@3 --parser css styles.css > /dev/null
