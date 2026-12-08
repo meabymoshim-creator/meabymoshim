@@ -23,6 +23,7 @@ let categories=readMEA("meaCategories",["Bras","Panties","Lingerie Sets"]);
 let featuredCategories=readMEA("meaFeaturedCategories",categories.slice(0,3));
 let categoryCovers=readMEA("meaCategoryCovers",{});
 if(!Array.isArray(products)||!products.length)products=defaultProducts;
+if(!Array.isArray(readMEA("meaProducts",null))||!readMEA("meaProducts",null).length)localStorage.setItem("meaProducts",JSON.stringify(products));
 if(!Array.isArray(categories)||!categories.length)categories=["Bras","Panties","Lingerie Sets"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rates={INR:1,USD:.012,GBP:.0095,EUR:.011};
@@ -140,7 +141,7 @@ function renderProductDetail(){
  const closeLightbox=()=>{if(!lightbox)return;lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");document.body.classList.remove("mea-lightbox-open")};
  const moveLightbox=step=>openLightbox(lightboxIndex+step);
  const chooseColour=c=>{activeDetailColor=c;const label=$("#detail-colour-label");if(label)label.textContent=c;host.querySelectorAll("[data-detail-colour]").forEach(b=>{const on=b.dataset.detailColour===c;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});currentPhotos=photosForColor(c);activeGalleryIndex=0;if(gallery)gallery.innerHTML=galleryMarkup(currentPhotos,c)};
- const selected=()=>{const size=sizeSelect?.value||"";if(sizes.length&&!size){toast("Please choose a size first");sizeSelect?.focus();return null}return {size,color:activeDetailColor||p.color||"",qty:qty()}};
+ const selected=()=>{const size=sizeSelect?.value||"";if(!sizes.length){toast("This product has no sizes set yet. Please contact MEA.");return null}if(!size){toast("Please choose a size first");sizeSelect?.focus();return null}return {size,color:activeDetailColor||p.color||"",qty:qty()}};
  host.addEventListener("click",e=>{
   const colour=e.target.closest("[data-detail-colour]");if(colour){chooseColour(colour.dataset.detailColour);return}
   const size=e.target.closest("[data-detail-size]");if(size){if(sizeSelect)sizeSelect.value=size.dataset.detailSize;host.querySelectorAll("[data-detail-size]").forEach(b=>{const on=b===size;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});return}
@@ -151,6 +152,7 @@ function renderProductDetail(){
   if(e.target.closest("#detail-add")){const v=selected();if(v)addToBag(p,v.size,v.color,v.qty);return}
   if(e.target.closest("#detail-buy")){const v=selected();if(!v)return;localStorage.setItem("meaBuyNow",JSON.stringify({id:p.id,size:v.size,color:v.color,qty:v.qty,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[v.color])||p.image,oldPrice:p.oldPrice||0}));location.href="checkout.html?mode=buy-now"}
  });
+ sizeSelect?.addEventListener("change",()=>host.querySelectorAll("[data-detail-size]").forEach(b=>{const on=b.dataset.detailSize===sizeSelect.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}));
  qtyInput?.addEventListener("change",()=>setQty(qtyInput.value));
  qtyInput?.addEventListener("input",()=>{if(Number(qtyInput.value)>20)setQty(20)});
  const sizeGuideModal=$("#detail-size-guide-modal"),sizeGuideOpen=$("#detail-size-guide-open");
@@ -185,6 +187,7 @@ function handleBagItemAction(e){
 }
 function addToBag(product,size,color,quantity){
  if(!product)return;
+ if(!Array.isArray(product.sizes)||!product.sizes.includes(size)){toast("Please choose a valid size.");return;}
  const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));
  if(found)found.qty=Math.min(20,Math.max(1,Number(found.qty)||1)+Math.max(1,Number(quantity)||1));
  else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.min(20,Math.max(1,Number(quantity)||1))});
