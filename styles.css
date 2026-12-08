@@ -1073,3 +1073,27 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
  .mea-header .mea-header-actions .header-profile-link svg{width:24px!important;height:24px!important}
  .mea-header .mea-header-actions .search-toggle{width:28px!important;height:32px!important}
 }
+
+
+/* MEA customer profile icon — explicit, visible header controls across storefront pages. */
+.mea-header .mea-header-actions .bag-toggle,
+.mea-header .mea-header-actions .header-profile-link,
+.mea-header .mea-header-actions .search-toggle{
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  visibility:visible!important;opacity:1!important;flex:0 0 auto!important;color:inherit!important;
+}
+.mea-header .mea-header-actions .bag-toggle{order:1!important;width:40px!important;height:40px!important;min-width:40px!important}
+.mea-header .mea-header-actions .bag-toggle svg{display:block!important;width:29px!important;height:29px!important}
+.mea-header .mea-header-actions .header-profile-link{order:2!important;width:40px!important;height:40px!important;margin:0 2px!important;padding:5px!important}
+.mea-header .mea-header-actions .header-profile-link svg{display:block!important;width:29px!important;height:29px!important;fill:currentColor!important;stroke:none!important}
+.mea-header .mea-header-actions .search-toggle{order:3!important;width:34px!important;height:38px!important}
+.mea-header .mea-header-actions .currency-select{order:4!important}
+.mea-header .mea-header-actions .header-profile-link:focus-visible{outline:2px solid currentColor!important;outline-offset:4px!important}
+@media(max-width:700px){
+ .mea-header .mea-header-actions{gap:8px!important}
+ .mea-header .mea-header-actions .bag-toggle{width:35px!important;height:38px!important;min-width:35px!important}
+ .mea-header .mea-header-actions .bag-toggle svg{width:27px!important;height:27px!important}
+ .mea-header .mea-header-actions .header-profile-link{width:35px!important;height:38px!important}
+ .mea-header .mea-header-actions .header-profile-link svg{width:27px!important;height:27px!important}
+ .mea-header .mea-header-actions .search-toggle{width:30px!important;height:34px!important}
+}
