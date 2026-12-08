@@ -1470,3 +1470,18 @@ body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-heade
     font-size:16px!important;
   }
 }
+
+
+/* Force the profile glyph itself to follow the exact header scroll states. */
+body.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-link svg{
+  transition:fill .35s ease!important;
+}
+body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link svg{
+  fill:#fff!important;
+}
+body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link svg{
+  fill:#000!important;
+}
+body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link svg{
+  fill:#f5f2ed!important;
+}
