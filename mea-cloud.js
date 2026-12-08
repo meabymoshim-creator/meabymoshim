@@ -74,7 +74,7 @@ const api={
  async refresh(){await ready;await read()}
 };
 window.MEACLOUD=api;
-const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true});auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("MEA auth persistence:",e.message||e));auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});return true})();
+const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true,merge:true});auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("MEA auth persistence:",e.message||e));auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});return true})();
 ready=boot;
 boot.then(()=>read()).catch(e=>{console.error("MEA Firebase startup:",e);window.dispatchEvent(new CustomEvent("mea:cloud-error",{detail:{message:e.message||"Firebase could not start."}}))});
 })();
