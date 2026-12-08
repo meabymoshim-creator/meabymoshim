@@ -1177,83 +1177,6 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
 }
 
 
-/* MEA readability pass: enlarge only small supporting/interface copy, not display headings. */
-.announcement{font-size:16px!important}
-.announcement i{font-size:22px!important}
-.desktop-nav{font-size:18px!important}
-.icon-btn,.menu-toggle{font-size:20px!important}
-.search-panel button{font-size:20px!important}
-.eyebrow{font-size:18px!important}
-.hero-description{font-size:24px!important}
-.primary-btn{font-size:18px!important}
-.hero-note{font-size:16px!important}
-.hero-stamp span{font-size:16px!important}
-.hero-stamp i{font-size:24px!important}
-.hero-vertical{font-size:16px!important}
-.hero-bottom{font-size:16px!important}
-.ticker{font-size:20px!important}
-.intro>p:not(.eyebrow){font-size:24px!important}
-.text-link{font-size:18px!important}
-.section-heading>p{font-size:22px!important}
-.collection-index{font-size:16px!important}
-.collection-title i{font-size:28px!important}
-.filter-chip{font-size:18px!important}
-.product-tag{font-size:16px!important}
-.quick-view{font-size:18px!important}
-.product-meta p{font-size:18px!important}
-.product-price{font-size:24px!important}
-.campaign-content>p:not(.eyebrow){font-size:24px!important}
-.outline-btn{font-size:18px!important}
-.value p{font-size:22px!important}
-.newsletter>p:not(.eyebrow){font-size:24px!important}
-.newsletter-link{font-size:18px!important}
-.footer-links b{font-size:16px!important}
-.footer-links a{font-size:20px!important}
-.footer-bottom{font-size:16px!important}
-.drawer-head h2 span{font-size:24px!important}
-.bag-line p{font-size:20px!important}
-.bag-line button{font-size:18px!important}
-.bag-summary>div{font-size:26px!important}
-.bag-summary small,.demo-note{font-size:20px!important}
-.checkout-btn{font-size:20px!important}
-.quick-price{font-size:28px!important}
-.quick-description{font-size:24px!important}
-.quick-info label{font-size:18px!important}
-.toast{font-size:22px!important}
-@media(max-width:700px){
- .desktop-nav{font-size:16px!important}
- .hero-description,.intro>p:not(.eyebrow),.campaign-content>p:not(.eyebrow),.quick-description,.newsletter>p:not(.eyebrow){font-size:18px!important}
- .section-heading>p,.value p{font-size:17px!important}
- .footer-links a{font-size:16px!important}
- .product-meta p,.filter-chip{font-size:15px!important}
-}
-
-
-/* Match all footer copy to the desktop/mobile navigation text size. */
-.footer-links,
-.footer-links b,
-.footer-links a,
-.footer-bottom,
-.footer-bottom *,
-footer .footer-note,
-footer p,
-footer small{
-  font-size:18px!important;
-}
-@media(max-width:700px){
-  .footer-links,
-  .footer-links b,
-  .footer-links a,
-  .footer-bottom,
-  .footer-bottom *,
-  footer .footer-note,
-  footer p,
-  footer small{
-    font-size:16px!important;
-  }
-}
-
-
 /* Keep search and customer icons in sync with the bag icon through header scroll states. */
 .mea-header .mea-header-actions .search-toggle,
 .mea-header .mea-header-actions .header-profile-link{
@@ -1279,22 +1202,7 @@ footer small{
 }
 
 
-/* Correct footer sizing for MEA's actual footer markup. */
-.mea-footer .footer-columns h3,
-.mea-footer .footer-columns a,
-.mea-footer .footer-bottom{
-  font-size:18px!important;
-}
-@media(max-width:700px){
-  .mea-footer .footer-columns h3,
-  .mea-footer .footer-columns a,
-  .mea-footer .footer-bottom{
-    font-size:16px!important;
-  }
-}
 
-
-/* Final size match: footer copy follows navigation; search/profile glyphs match the bag. */
 .mea-footer .footer-columns,
 .mea-footer .footer-columns h3,
 .mea-footer .footer-columns a,
@@ -1426,15 +1334,3 @@ body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-wid
 body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;}
 @media(max-width:700px){body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-width:none;aspect-ratio:4/5;height:auto;}}
 
-/* Single authoritative storefront footer typography rule. */
-body.mea-editorial footer.mea-footer,
-body.mea-editorial footer.mea-footer * {
-  font-size: 18px !important;
-  line-height: 1.5 !important;
-}
-@media (max-width: 700px) {
-  body.mea-editorial footer.mea-footer,
-  body.mea-editorial footer.mea-footer * {
-    font-size: 16px !important;
-  }
-}
