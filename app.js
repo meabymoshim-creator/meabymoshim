@@ -190,15 +190,15 @@ function ensureBagDrawer(){
 }
 function handleBagItemAction(e){
  const q=e.target.closest("[data-qty-change]");
- if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,item.qty+Number(q.dataset.qtyChange)));saveBag()}return}
+ if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,(Number(item.qty)||1)+Number(q.dataset.qtyChange)));saveBag()}return}
  const b=e.target.closest("[data-remove]");if(!b)return;
  bag=bag.filter(x=>!(x.id===Number(b.dataset.remove)&&x.size===b.dataset.size&&(x.color||"")===b.dataset.color));saveBag();
 }
 function addToBag(product,size,color,quantity){
  if(!product||!size)return;
  const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));
- if(found)found.qty+=Math.max(1,Number(quantity)||1);
- else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.max(1,Number(quantity)||1)});
+ if(found)found.qty=Math.min(20,Math.max(1,Number(found.qty)||1)+Math.max(1,Number(quantity)||1));
+ else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.min(20,Math.max(1,Number(quantity)||1))});
  saveBag();closeQuick();openBag();
 }
 function renderBag(){
