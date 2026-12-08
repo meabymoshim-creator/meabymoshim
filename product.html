@@ -110,6 +110,34 @@ html body.product-detail-page-body #product-detail .detail-gallery-empty{padding
 @media(max-width:850px){html body.product-detail-page-body #product-detail .detail-gallery{gap:8px!important}html body.product-detail-page-body #product-detail .detail-gallery-thumb{flex-basis:66px!important;width:66px!important;height:82px!important}}
 </style>
 
+<style id="mea-product-layout-final-fix">
+/* Keep product media and purchase panel inside the viewport. */
+html body.product-detail-page-body .product-detail-page{width:100%;max-width:100%;overflow-x:clip;box-sizing:border-box}
+html body.product-detail-page-body #product-detail{width:100%;max-width:1600px;margin:0 auto;box-sizing:border-box}
+html body.product-detail-page-body #product-detail .product-detail-layout{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;gap:clamp(26px,4vw,64px)!important;align-items:start!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body.product-detail-page-body #product-detail .detail-gallery{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:12px!important}
+html body.product-detail-page-body #product-detail .detail-gallery .detail-photo{width:100%!important;max-width:100%!important;aspect-ratio:4/5!important;height:auto!important;min-width:0!important;margin:0!important;background:#f3f2ef!important}
+html body.product-detail-page-body #product-detail .detail-gallery .detail-photo .detail-main-image{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+html body.product-detail-page-body #product-detail .detail-information{position:sticky!important;top:105px!important;width:100%!important;min-width:0!important;max-width:none!important;padding:12px 0 30px!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+html body.product-detail-page-body #product-detail .detail-information>*{max-width:100%;box-sizing:border-box}
+html body.product-detail-page-body #product-detail .detail-option-heading{min-width:0;flex-wrap:wrap}
+html body.product-detail-page-body #product-detail .detail-option-heading span{max-width:65%;overflow-wrap:anywhere;text-align:right}
+html body.product-detail-page-body #product-detail .detail-size-options{display:flex!important;flex-wrap:wrap!important;gap:9px!important;max-width:100%!important}
+html body.product-detail-page-body #product-detail .detail-size-option{flex:0 1 68px!important;width:68px!important;max-width:calc(25% - 7px)!important}
+html body.product-detail-page-body #product-detail .detail-actions{width:100%!important}
+html body.product-detail-page-body #product-detail .detail-actions button{width:100%!important;max-width:100%!important}
+html body.product-detail-page-body #product-detail .detail-gallery-thumbnails{max-width:100%;box-sizing:border-box}
+@media(max-width:850px){
+ html body.product-detail-page-body #product-detail .product-detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ html body.product-detail-page-body #product-detail .detail-information{position:static!important;padding:18px 18px 30px!important}
+ html body.product-detail-page-body #product-detail .detail-gallery{padding:0 12px!important;box-sizing:border-box!important}
+ html body.product-detail-page-body #product-detail .detail-gallery .detail-photo{aspect-ratio:4/5!important}
+}
+@media(max-width:480px){
+ html body.product-detail-page-body #product-detail .detail-gallery-thumb{flex-basis:62px!important;width:62px!important;height:78px!important}
+ html body.product-detail-page-body #product-detail .detail-size-option{max-width:calc(33.333% - 7px)!important}
+}
+</style>
 <style id="mea-product-lightbox-visibility-fix">
 /* Keep the image viewer completely hidden until a product photo is opened. */
 html body.product-detail-page-body #detail-lightbox{display:none!important;position:fixed!important;inset:0!important;z-index:100000!important;align-items:center!important;justify-content:center!important;padding:5vh 7vw!important;background:rgba(0,0,0,.96)!important}
