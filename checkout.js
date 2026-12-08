@@ -1,13 +1,14 @@
-(()=>{
+(async()=>{
 "use strict";
 const $=s=>document.querySelector(s),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const note=(s,t)=>{const e=$(s);if(e)e.textContent=t};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
+try{if(window.MEACLOUD?.refresh)await window.MEACLOUD.refresh()}catch(error){console.warn("MEA catalogue refresh before checkout:",error.message||error)}
 const products=(()=>{try{return JSON.parse(localStorage.getItem("meaProducts")||"[]")}catch(_){return []}})();
 const buyNow=(()=>{try{return JSON.parse(localStorage.getItem("meaBuyNow")||"null")}catch(_){return null}})();
 const bag=(()=>{try{return JSON.parse(localStorage.getItem("moshimBag")||"[]")}catch(_){return []}})();
 const isBuyNow=new URLSearchParams(location.search).get("mode")==="buy-now"&&buyNow;
-const items=isBuyNow?[buyNow]:bag.map(x=>{const p=products.find(y=>String(y.id)===String(x.id));return p?{...x,id:p.id,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[x.color])||p.image}:null}).filter(Boolean);
+const items=isBuyNow?[buyNow]:bag.map(x=>{const p=products.find(y=>String(y.id)===String(x.id));return p?{...x,id:p.id,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[x.color])||p.image}:x.productName?{...x,name:x.productName,price:x.productPrice,image:x.productImage||"",id:x.id}:null}).filter(Boolean);
 const invalidItems=items.filter(x=>!x.size||!Number.isFinite(Number(x.price))||Number(x.price)<=0);
 const total=items.reduce((n,x)=>n+Number(x.price||0)*Math.max(1,Number(x.qty||1)),0);
 const summary=$("#checkout-summary");
