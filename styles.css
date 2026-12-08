@@ -1485,3 +1485,9 @@ body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .head
 body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link svg{
   fill:#f5f2ed!important;
 }
+
+
+/* Founder portrait: fixed 4:5 frame on About Us, matching the Manage preview. */
+body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-width:420px;aspect-ratio:4/5;height:auto;justify-self:end;overflow:hidden;}
+body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;}
+@media(max-width:700px){body.mea-editorial .mea-founder-section .mea-founder-portrait{width:100%;max-width:none;aspect-ratio:4/5;height:auto;}}
