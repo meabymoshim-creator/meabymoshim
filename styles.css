@@ -1292,3 +1292,36 @@ footer small{
     font-size:16px!important;
   }
 }
+
+
+/* Final size match: footer copy follows navigation; search/profile glyphs match the bag. */
+.mea-footer .footer-columns,
+.mea-footer .footer-columns h3,
+.mea-footer .footer-columns a,
+.mea-footer .footer-bottom,
+.mea-footer .footer-bottom *{
+  font-size:18px!important;
+}
+.mea-header-actions .search-toggle svg,
+.mea-header-actions .header-profile-link svg{
+  width:30px!important;
+  height:30px!important;
+  max-width:30px!important;
+  max-height:30px!important;
+}
+@media(max-width:700px){
+  .mea-footer .footer-columns,
+  .mea-footer .footer-columns h3,
+  .mea-footer .footer-columns a,
+  .mea-footer .footer-bottom,
+  .mea-footer .footer-bottom *{
+    font-size:16px!important;
+  }
+  .mea-header-actions .search-toggle svg,
+  .mea-header-actions .header-profile-link svg{
+    width:30px!important;
+    height:30px!important;
+    max-width:30px!important;
+    max-height:30px!important;
+  }
+}
