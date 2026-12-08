@@ -39,7 +39,7 @@ async function showCustomer(user){
   f.elements.phone.value=profile.phone||"";
  }catch(_){/* Profile prefill is optional; delivery form remains usable. */}
 }
-if(items.length&&invalidItems.length===0&&authBox)showSignedOut();
+if(items.length&&invalidItems.length===0&&authBox)authBox.hidden=true;
 if(window.MEACLOUD?.onCustomerChange){
  MEACLOUD.onCustomerChange(user=>{if(user)showCustomer(user);else showSignedOut()});
 }else{
