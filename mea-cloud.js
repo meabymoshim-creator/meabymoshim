@@ -37,6 +37,7 @@ const api={
  async customerSignUp(name,email,password,phone){await ready;const c=await auth.createUserWithEmailAndPassword(email,password);await c.user.updateProfile({displayName:name});await db.collection("customers").doc(c.user.uid).set({name,email,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});return c.user},
  async customerSignIn(email,password){await ready;const c=await auth.signInWithEmailAndPassword(email,password);return c.user},
  async resetCustomerPassword(email){await ready;const value=String(email||"").trim();if(!value)throw Error("Enter your email address first.");return auth.sendPasswordResetEmail(value)},
+ async getCustomerProfile(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to continue.");const snap=await db.collection("customers").doc(u.uid).get();return snap.exists?snap.data():{name:u.displayName||"",email:u.email||""}},
  async customerSignOut(){await auth.signOut()},
  currentCustomer(){return auth&&auth.currentUser?auth.currentUser:null},
  onCustomerChange(callback){if(!auth)return ()=>{};return auth.onAuthStateChanged(callback)},
