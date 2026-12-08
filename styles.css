@@ -1114,3 +1114,20 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
     width:32px!important;height:32px!important;
   }
 }
+
+
+/* Larger bag control, with a responsive size on phones. */
+.mea-header .mea-header-actions .bag-toggle{
+  width:48px!important;height:48px!important;min-width:48px!important;flex:0 0 48px!important;
+}
+.mea-header .mea-header-actions .bag-toggle svg{
+  width:36px!important;height:36px!important;
+}
+@media(max-width:700px){
+  .mea-header .mea-header-actions .bag-toggle{
+    width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;
+  }
+  .mea-header .mea-header-actions .bag-toggle svg{
+    width:34px!important;height:34px!important;
+  }
+}
