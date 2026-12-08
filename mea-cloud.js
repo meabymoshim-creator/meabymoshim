@@ -56,12 +56,16 @@ const api={
   const payload={...order,uid:u.uid,email:u.email,status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   let timer;
   try{
+   await db.enableNetwork();
    await Promise.race([
     ref.set(payload),
-    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("Order save is taking too long. Check your internet connection and your Manage panel before trying again; this order may still finish saving.")),20000)})
+    new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error("Firestore did not confirm the order write within 20 seconds. This does not necessarily mean your internet is down. Check Manage → Orders before retrying; the same order ID will be reused if you retry.");e.code="mea/timeout";reject(e)},20000)})
    ]);
    localStorage.removeItem(pendingKey);
    return ref.id;
+  }catch(e){
+   console.error("MEA order save failed:",e.code||"unknown",e.message||e);
+   throw e;
   }finally{clearTimeout(timer)}
  },
  async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get();return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))},
