@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=mea-icon-scroll-colours-20261208-4">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 <style>
 .policy-page{position:relative;min-height:70vh;margin-top:97px;padding:105px 8vw 125px;background:#fff;color:#000;overflow:hidden}
 .policy-shell{width:min(900px,100%);margin:0 auto}
@@ -21,6 +23,19 @@
 .policy-section ul{padding-left:20px}
 .policy-contact{color:#000;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 @media(max-width:700px){.policy-page{margin-top:89px;padding:75px 7vw 90px}.policy-page h1{font-size:clamp(46px,13vw,68px)}.policy-intro{margin-bottom:42px}.policy-section{padding:23px 0}.policy-section h2{font-size:24px}.policy-section p,.policy-section li{font-size:12px}}
+</style>
+<style id="mea-policy-header-visibility-fix">
+.mea-editorial .site-header.mea-header .icon-btn,.mea-editorial .site-header.mea-header .header-profile-link{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;}
+.mea-editorial .site-header.mea-header .icon-btn svg,.mea-editorial .site-header.mea-header .header-profile-link svg{display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;}
+.mea-editorial .site-header.mea-header .icon-btn{color:inherit!important;}
+.mea-editorial .site-header.mea-header .header-profile-link svg{fill:currentColor!important;}
+.mea-editorial .site-header.mea-header .icon-btn.search-toggle svg{fill:none!important;stroke:currentColor!important;}
+.mea-editorial .site-header.mea-header .icon-btn.bag-toggle svg{fill:none!important;stroke:currentColor!important;}
+.mea-editorial .site-header.mea-header .icon-btn.bag-toggle span{position:absolute!important;top:0!important;right:-3px!important;display:grid!important;place-items:center!important;min-width:16px!important;height:16px!important;border-radius:50%!important;background:#000!important;color:#fff!important;font:10px/1 "DM Sans",sans-serif!important;}
+.mea-editorial .site-header.mea-header .header-profile-link{position:relative!important;}
+.mea-editorial .site-header.mea-header .icon-btn{position:relative!important;}
+.mea-editorial .site-header.mea-header .desktop-nav a:after{transition:width .35s ease!important;}
+.mea-editorial .site-header.mea-header{transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;}
 </style></head>
 <body class="mea-editorial">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
@@ -72,6 +87,18 @@
 (function(){const map={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],gift:["meaOther-gift",".gift-visual"]};function apply(){let data={};try{data=JSON.parse(localStorage.getItem("meaOtherPhotos")||"{}")||{}}catch(_){}Object.keys(map).forEach(key=>{const img=document.getElementById(map[key][0]);if(!img)return;const has=Object.prototype.hasOwnProperty.call(data,key),wrap=img.closest(map[key][1]);if(wrap)wrap.style.display=has&&!data[key]?"none":"";if(has&&data[key]){if(img.src!==data[key])img.src=data[key]}else if(!has){img.style.display="";}})}apply();window.addEventListener("mea:catalogue-ready",apply);window.addEventListener("mea:catalogue-updated",apply)})();
 </script>
 <script src="app.js?v=mea-bag-drawer-1" defer></script>
+<script id="mea-policy-header-behaviour">
+(function(){
+ const header=document.querySelector(".site-header.mea-header");
+ const nav=document.querySelector(".desktop-nav");
+ const menu=document.querySelector(".menu-toggle");
+ const update=()=>{if(header)header.classList.toggle("is-scrolled",window.scrollY>45)};
+ update();
+ window.addEventListener("scroll",update,{passive:true});
+ window.addEventListener("pageshow",update);
+ if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.dataset.open==="yes";nav.dataset.open=open?"no":"yes";menu.setAttribute("aria-expanded",String(!open));});}
+})();
+</script>
 <script>
 (function(){
   function setupMeaTheme(){
