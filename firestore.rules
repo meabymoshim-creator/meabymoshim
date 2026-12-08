@@ -24,5 +24,10 @@ service cloud.firestore {
         allow update, delete: if isMeaOwner();
       }
     }
+
+    // Collection-group reads need an explicit recursive rule for the Orders dashboard.
+    match /{parentPath=**}/orders/{orderId} {
+      allow read: if isMeaOwner();
+    }
   }
 }
