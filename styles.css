@@ -1052,3 +1052,24 @@ body.product-detail-page-body .detail-lightbox-count{bottom:17px}
 body.product-detail-page-body .detail-gallery .detail-photo,
 body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5!important;overflow:hidden}
 body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;height:100%;object-fit:cover}
+
+
+/* Final visible header layout: search, currency, customer profile, then bag at the far right. */
+.mea-header .mea-header-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(10px,1.25vw,18px)!important}
+.mea-header .mea-header-actions .search-toggle{order:1!important;display:inline-flex!important;width:30px!important;height:34px!important;padding:4px!important}
+.mea-header .mea-header-actions .search-toggle svg{width:21px!important;height:21px!important}
+.mea-header .mea-header-actions .currency-select{order:2!important}
+.mea-header .mea-header-actions .header-profile-link{order:3!important;display:inline-flex!important;width:34px!important;height:36px!important;margin:0!important;align-items:center!important;justify-content:center!important}
+.mea-header .mea-header-actions .header-profile-link svg{width:27px!important;height:27px!important;fill:currentColor!important;stroke:none!important}
+.mea-header .mea-header-actions .bag-toggle{order:4!important;display:inline-flex!important;width:38px!important;height:38px!important;min-width:38px!important;padding:4px!important;align-items:center!important;justify-content:center!important}
+.mea-header .mea-header-actions .bag-toggle svg{width:29px!important;height:29px!important;stroke-width:1.7!important}
+.mea-header .mea-header-actions .bag-toggle #bag-count{position:absolute!important;top:-2px!important;right:-5px!important;min-width:15px!important;height:15px!important;margin:0!important;border-radius:50%!important;background:#17352b!important;color:#fff!important;font:600 9px/15px Arial,sans-serif!important;text-align:center!important}
+@media(max-width:700px){
+ .mea-header .mea-header-actions{gap:9px!important}
+ .mea-header .mea-header-actions .currency-select{display:none!important}
+ .mea-header .mea-header-actions .bag-toggle{width:34px!important;height:36px!important;min-width:34px!important}
+ .mea-header .mea-header-actions .bag-toggle svg{width:26px!important;height:26px!important}
+ .mea-header .mea-header-actions .header-profile-link{width:30px!important;height:34px!important}
+ .mea-header .mea-header-actions .header-profile-link svg{width:24px!important;height:24px!important}
+ .mea-header .mea-header-actions .search-toggle{width:28px!important;height:32px!important}
+}
