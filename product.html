@@ -150,6 +150,31 @@ html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{right:
 html body.product-detail-page-body #detail-lightbox .detail-lightbox-count{position:absolute!important;bottom:20px!important;left:50%!important;transform:translateX(-50%)!important;color:#fff!important}
 @media(max-width:600px){html body.product-detail-page-body #detail-lightbox{padding:45px 12px!important}html body.product-detail-page-body #detail-lightbox .detail-lightbox-image{max-width:94vw!important;max-height:80vh!important}}
 </style>
+
+<style id="mea-lightbox-arrow-polish">
+/* Keep gallery navigation arrows fully visible, balanced and easy to tap. */
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-prev,
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{
+  box-sizing:border-box!important;position:fixed!important;z-index:100005!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  padding:0!important;margin:0!important;border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:50%!important;background:rgba(35,35,35,.82)!important;color:#fff!important;
+  font-family:Arial,Helvetica,sans-serif!important;font-size:31px!important;font-weight:300!important;
+  line-height:1!important;text-align:center!important;box-shadow:0 2px 14px rgba(0,0,0,.22)!important;
+  transform:translateY(-50%)!important;cursor:pointer!important;appearance:none!important;
+}
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-prev{left:max(18px,env(safe-area-inset-left))!important;right:auto!important;top:50%!important}
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{right:max(18px,env(safe-area-inset-right))!important;left:auto!important;top:50%!important}
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-prev:hover,
+html body.product-detail-page-body #detail-lightbox .detail-lightbox-next:hover{background:rgba(75,75,75,.96)!important;border-color:rgba(255,255,255,.55)!important}
+@media(max-width:600px){
+ html body.product-detail-page-body #detail-lightbox .detail-lightbox-prev,
+ html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;font-size:28px!important}
+ html body.product-detail-page-body #detail-lightbox .detail-lightbox-prev{left:max(10px,env(safe-area-inset-left))!important}
+ html body.product-detail-page-body #detail-lightbox .detail-lightbox-next{right:max(10px,env(safe-area-inset-right))!important}
+}
+</style>
 </head>
 <body class="mea-editorial product-detail-page-body">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
