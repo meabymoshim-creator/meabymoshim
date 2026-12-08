@@ -848,16 +848,16 @@ body.product-detail-page-body .detail-lightbox-count{
 }
 
 
-/* MEA shopping bag drawer — left-side slide-in */
+/* MEA shopping bag drawer — right-side slide-in */
 .drawer-backdrop{z-index:1000!important;background:rgba(0,0,0,.48)!important}
 .bag-drawer{
- left:0!important;right:auto!important;top:0!important;height:100dvh!important;
+ left:auto!important;right:0!important;top:0!important;height:100dvh!important;
  width:min(460px,100vw)!important;padding:30px 30px 24px!important;
  background:#050505!important;color:#fff!important;
- border-right:1px solid rgba(255,255,255,.14);
- transform:translateX(-105%)!important;
+ border-left:1px solid rgba(255,255,255,.14);border-right:0;
+ transform:translateX(105%)!important;
  transition:transform .38s cubic-bezier(.22,.75,.25,1)!important;
- z-index:1001!important;box-shadow:18px 0 55px rgba(0,0,0,.22)
+ z-index:1001!important;box-shadow:-18px 0 55px rgba(0,0,0,.22)
 }
 .bag-drawer.open{transform:translateX(0)!important}
 .bag-drawer .drawer-head{align-items:center;border-bottom:1px solid #393939;padding:0 0 22px}
