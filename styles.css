@@ -1029,3 +1029,9 @@ body.product-detail-page-body .detail-lightbox-count{bottom:17px}
 .mea-header .account-icon-link:after{display:none}
 @media(max-width:1050px){.mea-header .account-icon-link{display:none}}
 @media(max-width:700px){.mea-header .desktop-nav[data-open="yes"] .account-icon-link{display:inline-flex}}
+
+
+/* Compact shopping bag and search icons in the header. */
+.mea-header-actions .bag-toggle,.mea-header-actions .search-toggle{display:inline-flex;align-items:center;justify-content:center;gap:0;position:relative;min-width:28px;padding:6px;color:inherit}
+.mea-header-actions .bag-toggle svg,.mea-header-actions .search-toggle svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.mea-header-actions .bag-toggle #bag-count{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;margin-left:3px;font-size:10px;line-height:1}
