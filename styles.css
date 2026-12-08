@@ -1227,3 +1227,28 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
  .footer-links a{font-size:16px!important}
  .product-meta p,.filter-chip{font-size:15px!important}
 }
+
+
+/* Match all footer copy to the desktop/mobile navigation text size. */
+.footer-links,
+.footer-links b,
+.footer-links a,
+.footer-bottom,
+.footer-bottom *,
+footer .footer-note,
+footer p,
+footer small{
+  font-size:18px!important;
+}
+@media(max-width:700px){
+  .footer-links,
+  .footer-links b,
+  .footer-links a,
+  .footer-bottom,
+  .footer-bottom *,
+  footer .footer-note,
+  footer p,
+  footer small{
+    font-size:16px!important;
+  }
+}
