@@ -36,7 +36,20 @@
 .mea-editorial .site-header.mea-header .icon-btn{position:relative!important;}
 .mea-editorial .site-header.mea-header .desktop-nav a:after{transition:width .35s ease!important;}
 .mea-editorial .site-header.mea-header{transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;}
-</style></head>
+</style><style id="mea-contact-overlay-style">
+.mea-contact-backdrop{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(18,24,21,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.mea-contact-backdrop.is-open{opacity:1;visibility:visible}
+.mea-contact-card{position:relative;width:min(420px,100%);padding:38px 30px 32px;background:#f7f4ef;color:#17352b;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.2);transform:translateY(18px) scale(.97);opacity:0;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+.mea-contact-backdrop.is-open .mea-contact-card{transform:translateY(0) scale(1);opacity:1}
+.mea-contact-card .mea-contact-kicker{margin:0 0 12px;font:600 10px/1.4 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.mea-contact-card h2{margin:0 0 25px;font:400 34px/1.1 'Playfair Display',serif}
+.mea-contact-card .mea-contact-line{display:block;margin:14px 0;color:#17352b;text-decoration:none;font:500 14px/1.6 'DM Sans',sans-serif;overflow-wrap:anywhere}
+.mea-contact-card .mea-contact-line:hover{text-decoration:underline;text-underline-offset:4px}
+.mea-contact-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;background:transparent;color:#17352b;font-size:25px;line-height:1;cursor:pointer}
+.mea-contact-note{margin:25px 0 0;font:400 10px/1.5 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+@media(max-width:480px){.mea-contact-card{padding:34px 22px 28px}.mea-contact-card h2{font-size:30px}}
+</style>
+</head>
 <body class="mea-editorial">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
 <header class="site-header mea-header">
