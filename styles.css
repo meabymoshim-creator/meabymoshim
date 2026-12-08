@@ -1396,14 +1396,6 @@ body.mea-editorial footer.mea-footer .footer-bottom *{
 }
 
 
-/* FINAL FIX: footer uses the same measured font size as the MEA navigation. */
-body.mea-editorial footer.mea-footer .footer-columns h3,
-body.mea-editorial footer.mea-footer .footer-columns a,
-body.mea-editorial footer.mea-footer .footer-bottom,
-body.mea-editorial footer.mea-footer .footer-bottom *{
-  font-size:10px!important;
-  line-height:1.5!important;
-}
 
 /* All three header icons share one scroll colour transition and the same states. */
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .bag-toggle,
@@ -1503,4 +1495,22 @@ body.mea-editorial .mea-founder-section .mea-founder-portrait img{display:block;
   font-family:var(--mea-sans,Arial,sans-serif)!important;
   font-size:18px!important;
   line-height:1.5!important;
+}
+
+
+/* Definitive footer fix: match navigation sizing and override legacy 10px rules. */
+body.mea-editorial footer.mea-footer .footer-columns,
+body.mea-editorial footer.mea-footer .footer-columns *,
+body.mea-editorial footer.mea-footer .footer-bottom,
+body.mea-editorial footer.mea-footer .footer-bottom *{
+  font-size:18px!important;
+  line-height:1.5!important;
+}
+@media(max-width:700px){
+  body.mea-editorial footer.mea-footer .footer-columns,
+  body.mea-editorial footer.mea-footer .footer-columns *,
+  body.mea-editorial footer.mea-footer .footer-bottom,
+  body.mea-editorial footer.mea-footer .footer-bottom *{
+    font-size:16px!important;
+  }
 }
