@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000"><meta name="description" content="Terms & Conditions — MEA Intimates, Considered.">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Terms & Conditions — MEA Intimates, Considered.">
 <title>Terms & Conditions — MEA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=mea-icon-scroll-colours-20261208-4">
 <style>
 .policy-page{position:relative;min-height:70vh;margin-top:97px;padding:105px 8vw 125px;background:#fff;color:#000;overflow:hidden}
@@ -28,15 +28,23 @@
 <nav class="desktop-nav left-nav" aria-label="Main navigation">
 <a class="header-text-link" href="about.html">ABOUT US</a>
 <a href="index.html#our-world">OUR WORLD</a>
-<div class="nav-dropdown"><a href="collection.html">SHOP <span>⌄</span></a><div class="nav-dropdown-menu"><a href="collection.html?category=Bras">BRAS</a><a href="collection.html?category=Panties">PANTIES</a><a href="collection.html?category=Lingerie%20Sets">LINGERIE SETS</a></div></div>
+<div class="nav-dropdown"><a href="collection.html">SHOP <span>⌄</span></a><div class="nav-dropdown-menu" id="shop-category-menu" aria-label="Shop categories"></div></div>
+
 </nav>
-<a class="mea-wordmark" href="./" aria-label="MEA home">MEA<span>®</span></a>
+<a class="mea-wordmark" href="index.html" aria-label="MEA home">MEA<span>®</span></a>
 <div class="header-actions mea-header-actions">
-<a class="header-text-link" href="account.html">MY ACCOUNT</a>
-<a class="header-text-link" href="mailto:meabymoshim@gmail.com">CONTACT</a>
-<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+<a class="header-text-link" id="mea-owner-manage" href="manage.html" style="display:none">MANAGE</a>
+<button class="icon-btn bag-toggle" aria-label="Open shopping bag" title="Shopping bag" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;padding:4px!important;margin:0!important;box-sizing:border-box!important;position:relative!important;order:3!important"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span id="bag-count">0</span></button>
+<a class="header-profile-link" href="account.html" aria-label="Customer account" title="My Account" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;padding:4px!important;margin:0!important;box-sizing:border-box!important;position:relative!important;order:2!important;z-index:5!important"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;stroke:none!important"><circle cx="12" cy="7.2" r="4"></circle><path d="M3.5 21c.25-4.75 3.7-8 8.5-8s8.25 3.25 8.5 8H3.5Z"></path></svg></a>
+<button class="icon-btn search-toggle" aria-label="Search" title="Search" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;padding:4px!important;margin:0!important;box-sizing:border-box!important;position:relative!important;order:1!important;z-index:6!important"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.2 4.2"></path></svg></button>
+
+
+
+
+<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
 </header>
+<div class="search-panel" id="search-panel"><input id="search-input" type="search" placeholder="Search bras, panties, lingerie sets…"><button id="search-close">CLOSE ×</button></div>
 <main class="policy-page"><article class="policy-shell"><p class="policy-kicker">MEA / THE DETAILS</p><h1>Terms & <em>conditions.</em></h1><p class="policy-intro">By using the MEA website or placing an order, you agree to the terms below. Please read them before shopping.</p>
 <section class="policy-section"><h2>Products and availability</h2><p>Product descriptions, photographs, colours and sizing information are provided to help you choose. Actual colours may vary slightly by screen. Product availability can change, and an item is not reserved until an order is accepted by MEA.</p></section>
 <section class="policy-section"><h2>Prices and orders</h2><p>Prices are shown in the selected currency where supported. The checkout currently offers Cash on Delivery. Submitting an order is a request to purchase; MEA may contact you to confirm details, availability and delivery arrangements before fulfilment.</p></section>
@@ -48,12 +56,65 @@
 <div><h3>SHOP</h3><a href="collection.html">ALL PIECES</a><a href="collection.html?category=Bras">BRAS</a><a href="collection.html?category=Panties">PANTIES</a><a href="collection.html?category=Lingerie%20Sets">LINGERIE SETS</a></div>
 <div><h3>THE WORLD OF MEA</h3><a href="about.html">ABOUT US</a><a href="collection.html">VIEW COLLECTION</a><a href="privacy.html">PRIVACY POLICY</a><a href="terms.html">TERMS &amp; CONDITIONS</a><a href="mailto:meabymoshim@gmail.com">EMAIL MEA ↗</a></div>
 <div><h3>HERE TO HELP</h3><a href="mailto:meabymoshim@gmail.com">CONTACT US</a><a href="shipping-returns.html">SHIPPING &amp; RETURNS</a><a href="account.html#account-orders">MY ORDERS</a></div>
-<div><h3>MEA</h3><a href="./">BACK TO HOME ↗</a></div>
 </div>
 <div class="footer-mega-title"><span>MADE</span><em>for</em><span>EVERY BODY.</span></div>
 <div class="footer-bottom"><span>© 2026 MEA. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENTION.</span></div>
 </footer>
-<script>
-(function(){var menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".mea-header .desktop-nav");if(menu&&nav){menu.addEventListener("click",function(){var open=nav.getAttribute("data-open")==="yes";nav.setAttribute("data-open",open?"no":"yes");menu.setAttribute("aria-expanded",String(!open));});}})();
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><h2>Shopping Bag <span id="drawer-count">(0)</span></h2></div><button class="close-drawer" aria-label="Close bag">×</button></div><div class="bag-items" id="bag-items"><p class="empty-bag">Your bag is waiting for something lovely.</p></div><div class="bag-summary"><div><span>Subtotal</span><strong id="bag-subtotal">₹0</strong></div><small>Shipping and taxes calculated at checkout.</small><button class="checkout-btn" id="checkout-btn">VIEW SHOPPING BAG</button><a class="bag-checkout-link" href="checkout.html">Go to checkout</a></div></aside>
+<div class="quick-modal" id="quick-modal" aria-hidden="true"><div class="quick-card"><button class="quick-close" aria-label="Close">×</button><div class="quick-image"><img id="quick-image" alt=""></div><div class="quick-info"><p class="eyebrow dark-eyebrow">MEA INTIMATES</p><h2 id="quick-name"></h2><p id="quick-price" class="quick-price"></p><p id="quick-description" class="quick-description"></p><label for="quick-size">SELECT SIZE</label><select id="quick-size"><option value="">Choose your size</option></select><button class="checkout-btn" id="quick-add">ADD TO BAG ↗</button><small class="demo-note">Size availability is shown on selection.</small></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js" defer></script>
+<script src="mea-cloud.js?v=global-other-photos-2" defer></script><script>
+(function(){const map={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],gift:["meaOther-gift",".gift-visual"]};function apply(){let data={};try{data=JSON.parse(localStorage.getItem("meaOtherPhotos")||"{}")||{}}catch(_){}Object.keys(map).forEach(key=>{const img=document.getElementById(map[key][0]);if(!img)return;const has=Object.prototype.hasOwnProperty.call(data,key),wrap=img.closest(map[key][1]);if(wrap)wrap.style.display=has&&!data[key]?"none":"";if(has&&data[key]){if(img.src!==data[key])img.src=data[key]}else if(!has){img.style.display="";}})}apply();window.addEventListener("mea:catalogue-ready",apply);window.addEventListener("mea:catalogue-updated",apply)})();
 </script>
+<script src="app.js?v=mea-bag-drawer-1" defer></script>
+<script>
+(function(){
+  function setupMeaTheme(){
+    var intro=document.querySelector('.mea-intro');
+    if(!intro) return;
+    function update(){
+      var passed=intro.getBoundingClientRect().bottom <= window.innerHeight * 0.72;
+      document.body.classList.toggle('mea-dark-theme',passed);
+    }
+    update();
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update,{passive:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupMeaTheme);
+  else setupMeaTheme();
+})();
+</script>
+<script>(function(){var link=document.getElementById("mea-owner-manage");if(!link)return;function update(e){link.style.display=e&&e.detail&&e.detail.admin?"":"none"}window.addEventListener("mea:admin-state",update);if(window.MEACLOUD&&window.MEACLOUD.admin)link.style.display="";})();</script>
+<div class="mea-contact-backdrop" id="mea-contact-backdrop" aria-hidden="true">
+ <section class="mea-contact-card" role="dialog" aria-modal="true" aria-labelledby="mea-contact-title">
+  <button class="mea-contact-close" type="button" aria-label="Close contact details">×</button>
+  <p class="mea-contact-kicker">WE'D LOVE TO HEAR FROM YOU</p>
+  <h2 id="mea-contact-title">Get in touch</h2>
+  <a class="mea-contact-line" href="mailto:meabymoshim@gmail.com">meabymoshim@gmail.com</a>
+  <a class="mea-contact-line" href="tel:+917454967467">+91 74549 67467</a>
+  <p class="mea-contact-note">Tap email or phone to connect</p>
+ </section>
+</div>
+<script id="mea-contact-overlay-script">
+(function(){
+ var backdrop=document.getElementById('mea-contact-backdrop');
+ if(!backdrop)return;
+ var card=backdrop.querySelector('.mea-contact-card');
+ var close=backdrop.querySelector('.mea-contact-close');
+ function open(e){if(e)e.preventDefault();backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');}
+ function hide(){backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');}
+ document.querySelectorAll('a[href^="mailto:hello@moshimenterprise.in"]').forEach(function(link){
+  if(link.textContent.trim().toUpperCase()==='CONTACT'){link.setAttribute('href','#mea-contact-card');link.addEventListener('click',open);}
+ });
+ close.addEventListener('click',hide);
+ backdrop.addEventListener('click',function(e){if(!card.contains(e.target))hide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+})();
+</script>
+
 </body></html>
