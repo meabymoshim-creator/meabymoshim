@@ -1456,3 +1456,17 @@ body.mea-editorial .site-header.mea-header .mea-header-actions .header-profile-l
 body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-header-actions .header-profile-link{color:#fff!important}
 body.mea-editorial .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link{color:#000!important}
 body.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled .mea-header-actions .header-profile-link{color:#f5f2ed!important}
+
+
+/* Keep the compact policy-page footer readable at the same storefront scale. */
+.policy-footer,
+.policy-footer *{
+  font-size:18px!important;
+  line-height:1.5!important;
+}
+@media(max-width:700px){
+  .policy-footer,
+  .policy-footer *{
+    font-size:16px!important;
+  }
+}
