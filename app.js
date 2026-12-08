@@ -141,7 +141,7 @@ function renderProductDetail(){
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=p.description||p.name+" from MEA";
  const gallery=$("#product-detail .detail-gallery");
  const lightbox=$("#detail-lightbox"),lightboxImage=lightbox?.querySelector(".detail-lightbox-image");
- let lightboxIndex=0,currentPhotos=photos.slice();
+ let lightboxIndex=0,activeGalleryIndex=0,currentPhotos=photos.slice();
  const openLightbox=index=>{
   if(!currentPhotos.length||!lightbox||!lightboxImage)return;
   lightboxIndex=Math.max(0,Math.min(index,currentPhotos.length-1));
@@ -158,10 +158,10 @@ function renderProductDetail(){
   const thumb=e.target.closest("[data-gallery-index]");
   if(thumb){
    const index=Number(thumb.dataset.galleryIndex),main=gallery.querySelector(".detail-main-image");
-   if(main&&currentPhotos[index]){main.src=currentPhotos[index];main.alt=p.name+" — "+(activeDetailColor||"")+" — view "+(index+1);gallery.querySelectorAll("[data-gallery-index]").forEach(b=>{const on=b===thumb;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))})}
+   if(main&&currentPhotos[index]){activeGalleryIndex=index;main.src=currentPhotos[index];main.alt=p.name+" — "+(activeDetailColor||"")+" — view "+(index+1);gallery.querySelectorAll("[data-gallery-index]").forEach(b=>{const on=b===thumb;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))})}
    return;
   }
-  if(e.target.closest(".detail-main-image"))openLightbox(0);
+  if(e.target.closest(".detail-main-image"))openLightbox(activeGalleryIndex);
  });
  lightbox?.querySelector(".detail-lightbox-close")?.addEventListener("click",closeLightbox);
  lightbox?.querySelector(".detail-lightbox-prev")?.addEventListener("click",()=>moveLightbox(-1));
@@ -173,7 +173,7 @@ function renderProductDetail(){
   activeDetailColor=c;
   const label=$("#detail-colour-label");if(label)label.textContent=c;
   $("#product-detail [data-detail-colour]").forEach(b=>{const on=b.dataset.detailColour===c;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
-  if(gallery){currentPhotos=photosForColor(c);gallery.innerHTML=galleryMarkup(currentPhotos,c);lightboxIndex=0;}
+  if(gallery){currentPhotos=photosForColor(c);activeGalleryIndex=0;gallery.innerHTML=galleryMarkup(currentPhotos,c);lightboxIndex=0;}
  };
  $("#product-detail [data-detail-colour]").forEach(b=>b.addEventListener("click",()=>chooseColour(b.dataset.detailColour)));
  const sizeSelect=$("#detail-size");
