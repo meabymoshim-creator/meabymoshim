@@ -1131,3 +1131,47 @@ body.product-detail-page-body .detail-gallery .detail-photo img{width:100%;heigh
     width:34px!important;height:34px!important;
   }
 }
+
+
+/* Final header icon balance: search, customer profile and bag share one visual size. */
+.mea-header .mea-header-actions .search-toggle,
+.mea-header .mea-header-actions .header-profile-link,
+.mea-header .mea-header-actions .bag-toggle{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  flex:0 0 44px!important;
+  padding:4px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.mea-header .mea-header-actions .search-toggle svg,
+.mea-header .mea-header-actions .header-profile-link svg,
+.mea-header .mea-header-actions .bag-toggle svg{
+  display:block!important;
+  width:28px!important;
+  height:28px!important;
+  max-width:28px!important;
+  max-height:28px!important;
+}
+@media(max-width:700px){
+  .mea-header .mea-header-actions .search-toggle,
+  .mea-header .mea-header-actions .header-profile-link,
+  .mea-header .mea-header-actions .bag-toggle{
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+    flex-basis:40px!important;
+  }
+  .mea-header .mea-header-actions .search-toggle svg,
+  .mea-header .mea-header-actions .header-profile-link svg,
+  .mea-header .mea-header-actions .bag-toggle svg{
+    width:26px!important;
+    height:26px!important;
+    max-width:26px!important;
+    max-height:26px!important;
+  }
+}
