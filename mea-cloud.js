@@ -28,10 +28,10 @@ function fromRestValue(v){
 }
 function fromRestDocument(doc){
  const out={};Object.keys(doc&&doc.fields||{}).forEach(k=>out[k]=fromRestValue(doc.fields[k]));
- const name=String(doc&&doc.name||"");out.id=name.split("/").pop();return out;
+ const name=String(doc&&doc.name||"");const parts=name.split("/");out.id=parts.pop();const customerIndex=parts.lastIndexOf("customers");if(customerIndex>=0)out.customerUid=parts[customerIndex+1]||"";return out;
 }
 async function restCall(path,token,options={}){
- const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/(default)/documents/"+path+(options.query||"");
+ const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/(default)/documents"+(String(path).startsWith(":")?path:"/"+path)+(options.query||"");
  let response;
  try{response=await fetch(url,{method:options.method||"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:options.body?JSON.stringify(options.body):undefined,signal:options.signal});}
  catch(e){const x=new Error("Firestore HTTPS connection failed: "+(e&&e.message||"Network request failed."));x.code="mea/rest-network";throw x;}
@@ -142,9 +142,9 @@ const api={
    }finally{if(timer)clearTimeout(timer)}
   }
  },
- async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get();return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))},
- async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");await db.collection("customers").doc(customerUid).collection("orders").doc(orderId).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true},
- async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");const s=await db.collection("customers").doc(u.uid).collection("orders").orderBy("createdAt","desc").get();return s.docs.map(d=>({id:d.id,...d.data()}))},
+ async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");try{const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get({source:"server"});return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))}catch(sdkError){console.warn("MEA SDK order list unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await auth.currentUser.getIdToken();return restQueryOrders(token,null)}},
+ async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");try{await db.collection("customers").doc(customerUid).collection("orders").doc(orderId).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(sdkError){console.warn("MEA SDK order update unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await auth.currentUser.getIdToken();await restUpdateOrder(customerUid,orderId,status,token)}return true},
+ async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");try{const s=await db.collection("customers").doc(u.uid).collection("orders").orderBy("createdAt","desc").get({source:"server"});return s.docs.map(d=>({id:d.id,...d.data()}))}catch(sdkError){console.warn("MEA SDK customer orders unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await u.getIdToken();return restQueryOrders(token,u.uid)}},
  async refresh(){await ready;await read()}
 };
 window.MEACLOUD=api;
