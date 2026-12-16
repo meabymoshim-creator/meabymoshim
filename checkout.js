@@ -87,11 +87,11 @@ form?.addEventListener("submit",async e=>{
   location.href="thank-you.html?order="+encodeURIComponent(id);
  }catch(err){
   const code=String(err?.code||"").toLowerCase();
-  const message=code.includes("permission-denied")?"Firebase security rules blocked this order. The Firestore rules or signed-in account need checking.":
-   code.includes("unauthenticated")?"Your session expired. Sign in again, then retry.":
-   code==="mea/timeout"?"Firestore did not confirm the order save. Do not assume the order failed: check Manage → Orders before retrying. The same order ID is retained for an identical retry.":
-   code.includes("unavailable")||code.includes("network")?"MEA could not connect to Firestore. Your bag is still saved; please try again after the connection is restored.":
-   err?.message||"The order could not be saved. Your bag has been kept.";
+  const message=code.includes("permission-denied")?"Firebase security rules blocked this order (permission-denied). Check the published rules and signed-in customer UID.":
+   code.includes("unauthenticated")?"Your MEA sign-in session expired. Sign in again, then retry.":
+   code==="mea/timeout"?"Firestore did not confirm the order within 30 seconds. Check Manage → Orders before retrying; the same order ID is retained.":
+   code.includes("unavailable")||code.includes("network")||code.includes("failed-precondition")?"Firebase could not complete the connection ("+code+"). Your bag is still saved; please try again after the connection is restored.":
+   (err?.code?err.code+": ":"")+(err?.message||"The order could not be saved. Your bag has been kept.");
   note(message);
  }finally{
   if(!orderPlaced){b.disabled=false;b.removeAttribute("aria-busy");b.innerHTML='PLACE ORDER <b aria-hidden="true">↗</b>';}
