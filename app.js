@@ -153,7 +153,7 @@ function renderProductDetail(){
   if(e.target.closest("#detail-qty-minus")){setQty(qty()-1);return}
   if(e.target.closest("#detail-qty-plus")){setQty(qty()+1);return}
   if(e.target.closest("#detail-add")){const v=selected();if(v)addToBag(p,v.size,v.color,v.qty);return}
-  if(e.target.closest("#detail-buy")){const v=selected();if(!v)return;localStorage.setItem("meaBuyNow",JSON.stringify({id:p.id,size:v.size,color:v.color,qty:v.qty,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[v.color])||p.image,oldPrice:p.oldPrice||0}));location.href="checkout.html?mode=buy-now"}
+  if(e.target.closest("#detail-buy")){const v=selected();if(!v)return;localStorage.setItem("meaBuyNow",JSON.stringify({id:p.id,size:v.size,color:v.color,qty:v.qty,name:p.name,price:p.price,image:(p.colorImages&&p.colorImages[v.color])||p.image,oldPrice:p.oldPrice||0}));const customer=window.MEACLOUD?.currentCustomer?.();if(!customer){alert("Please create your MEA account or sign in first to place an order. Your selected product has been saved.");location.href="account.html?return=checkout";return;}location.href="checkout.html?mode=buy-now"}
  };
  sizeSelect?.addEventListener("change",()=>host.querySelectorAll("[data-detail-size]").forEach(b=>{const on=b.dataset.detailSize===sizeSelect.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}));
  qtyInput?.addEventListener("change",()=>setQty(qtyInput.value));
