@@ -89,7 +89,7 @@ form?.addEventListener("submit",async e=>{
   const code=String(err?.code||"").toLowerCase();
   const message=code.includes("permission-denied")?"Firebase security rules blocked this order (permission-denied). Check the published rules and signed-in customer UID.":
    code.includes("unauthenticated")?"Your MEA sign-in session expired. Sign in again, then retry.":
-   code==="mea/timeout"?"Firestore did not confirm the order within 30 seconds. Check Manage → Orders before retrying; the same order ID is retained.":
+   code==="mea/timeout"?"Firestore did not confirm the order within 20 seconds. Check Manage → Orders before retrying; the same order ID is retained.":
    code.includes("unavailable")||code.includes("network")||code.includes("failed-precondition")?"Firebase could not complete the connection ("+code+"). Your bag is still saved; please try again after the connection is restored.":
    (err?.code?err.code+": ":"")+(err?.message||"The order could not be saved. Your bag has been kept.");
   note(message);
