@@ -6,7 +6,7 @@ const ADMIN="meabymoshim@gmail.com",KEYS=["meaProducts","meaCategories","meaHero
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function restValue(v){
- if(v===null)return {nullValue:null};
+ if(v===null)return {nullValue:"NULL_VALUE"};
  if(typeof v==="string")return {stringValue:v};
  if(typeof v==="boolean")return {booleanValue:v};
  if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
@@ -32,11 +32,22 @@ function fromRestDocument(doc){
 }
 async function restCall(path,token,options={}){
  const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/(default)/documents"+(String(path).startsWith(":")?path:"/"+path)+(options.query||"");
+ const controller=typeof AbortController!=="undefined"?new AbortController():null;
+ const timer=controller?setTimeout(()=>controller.abort(),15000):null;
  let response;
- try{response=await fetch(url,{method:options.method||"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:options.body?JSON.stringify(options.body):undefined,signal:options.signal});}
- catch(e){const x=new Error("Firestore HTTPS connection failed: "+(e&&e.message||"Network request failed."));x.code="mea/rest-network";throw x;}
+ try{
+  response=await fetch(url,{method:options.method||"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:options.body?JSON.stringify(options.body):undefined,signal:controller?controller.signal:options.signal});
+ }catch(e){
+  const x=new Error("Firestore HTTPS connection failed: "+(e&&e.name==="AbortError"?"request timed out after 15 seconds":e&&e.message||"Network request failed."));
+  x.code="mea/rest-network";throw x;
+ }finally{if(timer)clearTimeout(timer)}
  let data={};try{data=await response.json()}catch(_){}
- if(!response.ok){const status=data.error&&data.error.status||"HTTP_"+response.status;const e=new Error(data.error&&data.error.message||("Firestore REST request failed ("+response.status+")."));e.code=status==="PERMISSION_DENIED"?"permission-denied":status==="UNAUTHENTICATED"?"unauthenticated":status==="NOT_FOUND"?"not-found":status==="ALREADY_EXISTS"?"already-exists":status==="UNAVAILABLE"?"unavailable":"mea/rest-"+String(status).toLowerCase();throw e;}
+ if(!response.ok){
+  const status=data.error&&data.error.status||"HTTP_"+response.status;
+  const e=new Error(data.error&&data.error.message||("Firestore REST request failed ("+response.status+")."));
+  e.code=status==="PERMISSION_DENIED"?"permission-denied":status==="UNAUTHENTICATED"?"unauthenticated":status==="NOT_FOUND"?"not-found":status==="ALREADY_EXISTS"?"already-exists":status==="FAILED_PRECONDITION"?"failed-precondition":status==="INVALID_ARGUMENT"?"invalid-argument":status==="UNAVAILABLE"?"unavailable":"mea/rest-"+String(status).toLowerCase();
+  throw e;
+ }
  return data;
 }
 async function restCreateOrder(uid,id,payload,token){
@@ -46,7 +57,7 @@ async function restCreateOrder(uid,id,payload,token){
   await restCall(path,token,{method:"PATCH",query:"?currentDocument.exists=false",body});
   return id;
  }catch(e){
-  if(e.code!=="already-exists")throw e;
+  if(e.code!=="already-exists"&&e.code!=="failed-precondition")throw e;
   const existing=await restCall(path,token);
   const saved=fromRestDocument(existing);
   if(saved.uid===uid&&saved.id===id&&Number(saved.total)===Number(payload.total))return id;
@@ -137,7 +148,7 @@ const api={
     localStorage.removeItem(pendingKey);
     return ref.id;
    }catch(e){
-    console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e);
+    console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e,"REST attempt:",restError.code||"unknown",restError.message||restError);
     throw e;
    }finally{if(timer)clearTimeout(timer)}
   }
