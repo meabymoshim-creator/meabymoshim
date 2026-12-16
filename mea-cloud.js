@@ -104,7 +104,24 @@ const api={
  async signIn(email,password){await ready;if(String(email).toLowerCase()!==ADMIN)throw Error("This account is not authorised for MEA management.");const c=await auth.signInWithEmailAndPassword(email,password);if(!c.user.emailVerified){try{await c.user.sendEmailVerification()}catch(e){await auth.signOut();throw Error("Could not send verification email: "+(e.message||"Please try again."))}await auth.signOut();throw Error("Verification email sent to "+ADMIN+". Open the email and verify your address, then sign in again.")}if(c.user.email.toLowerCase()!==ADMIN){await auth.signOut();throw Error("Owner account only.")}admin=c.user;return c.user},
  async signOut(){await auth.signOut();admin=null},
  async reset(email){await ready;if(String(email).toLowerCase()!==ADMIN)throw Error("Enter the owner email address.");return auth.sendPasswordResetEmail(email)},
- async save(values){await ready;if(!admin||!admin.emailVerified||admin.email.toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const clean={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(values,k))clean[k]=values[k]});await db.collection("site").doc("catalogue").set(clean,{merge:true});KEYS.forEach(k=>{if(k in clean)localSet(k,clean[k])});window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:clean}));return true},
+ async save(values){
+  await ready;
+  if(!admin||!admin.emailVerified||admin.email.toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");
+  const user=auth.currentUser;
+  if(!user)throw Error("Your owner session expired. Sign in again.");
+  const clean={updatedAt:new Date().toISOString()};
+  KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(values,k))clean[k]=values[k]});
+  const body={fields:{}};
+  Object.keys(clean).forEach(k=>{body.fields[k]=restValue(clean[k])});
+  const mask=Object.keys(clean).map(k=>"updateMask.fieldPaths="+encodeURIComponent(k)).join("&");
+  const token=await user.getIdToken();
+  // Use authenticated Firestore REST PATCH with an explicit 15-second timeout.
+  // This avoids an SDK write that can remain pending indefinitely when WebChannel is offline.
+  await restCall("site/catalogue",token,{method:"PATCH",query:"?"+mask,body});
+  KEYS.forEach(k=>{if(k in clean)localSet(k,clean[k])});
+  window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:clean}));
+  return true
+ },
  async customerSignUp(name,email,password,phone){await ready;const c=await auth.createUserWithEmailAndPassword(email,password);await c.user.updateProfile({displayName:name});await db.collection("customers").doc(c.user.uid).set({name,email,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});return c.user},
  async customerSignIn(email,password){await ready;const c=await auth.signInWithEmailAndPassword(email,password);return c.user},
  async customerSignInWithGoogle(){await ready;const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});try{const result=await auth.signInWithPopup(provider);return result.user}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(e.code)){await auth.signInWithRedirect(provider);return null}throw e}},
