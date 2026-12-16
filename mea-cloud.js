@@ -44,29 +44,37 @@ const api={
  async createOrder(order){
   await ready;
   const u=auth.currentUser;
-  if(!u)throw Error("Please sign in or create an account before placing an order.");
+  if(!u)throw Object.assign(new Error("Please sign in or create an account before placing the order."),{code:"auth/unauthenticated"});
+  if(!order||!Array.isArray(order.items)||order.items.length<1||order.items.length>30)throw Object.assign(new Error("Your order must contain between 1 and 30 items."),{code:"mea/invalid-order"});
+  if(!order.customer||typeof order.customer!=="object")throw Object.assign(new Error("Delivery details are incomplete."),{code:"mea/invalid-order"});
   const pendingKey="meaPendingOrder:"+u.uid;
   let pending=null;
   try{pending=JSON.parse(localStorage.getItem(pendingKey)||"null")}catch(_){}
-  if(!pending||JSON.stringify(pending.order)!==JSON.stringify(order)){
+  if(!pending||!pending.id||JSON.stringify(pending.order)!==JSON.stringify(order)){
    pending={id:db.collection("customers").doc(u.uid).collection("orders").doc().id,order};
    localStorage.setItem(pendingKey,JSON.stringify(pending));
   }
   const ref=db.collection("customers").doc(u.uid).collection("orders").doc(pending.id);
-  const payload={...order,uid:u.uid,email:u.email,status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  const payload={...order,uid:u.uid,email:u.email||"",status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   let timer;
   try{
+   // Use the SDK's default transport. Do not override Firestore host/long-polling settings.
    await db.enableNetwork();
-   await Promise.race([
-    ref.set(payload),
-    new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error("Firestore did not confirm the order write within 20 seconds. This does not necessarily mean your internet is down. Check Manage → Orders before retrying; the same order ID will be reused if you retry.");e.code="mea/timeout";reject(e)},20000)})
-   ]);
+   // Refresh the signed-in user's token before sending the protected write.
+   await u.getIdToken();
+   const write=ref.set(payload);
+   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{
+    const e=new Error("Firestore did not confirm the order within 30 seconds. The order ID is saved for a safe retry; check Manage → Orders before trying again.");
+    e.code="mea/timeout";
+    reject(e);
+   },30000)});
+   await Promise.race([write,timeout]);
    localStorage.removeItem(pendingKey);
    return ref.id;
   }catch(e){
-   console.error("MEA order save failed:",e.code||"unknown",e.message||e);
+   console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e);
    throw e;
-  }finally{clearTimeout(timer)}
+  }finally{if(timer)clearTimeout(timer)}
  },
  async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get();return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))},
  async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");await db.collection("customers").doc(customerUid).collection("orders").doc(orderId).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true},
@@ -74,7 +82,7 @@ const api={
  async refresh(){await ready;await read()}
 };
 window.MEACLOUD=api;
-const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true});auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("MEA auth persistence:",e.message||e));auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});return true})();
+const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();// Keep the Firestore SDK default transport; custom polling overrides caused host-setting warnings.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("MEA auth persistence:",e.message||e));auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});return true})();
 ready=boot;
 boot.then(()=>read()).catch(e=>{console.error("MEA Firebase startup:",e);window.dispatchEvent(new CustomEvent("mea:cloud-error",{detail:{message:e.message||"Firebase could not start."}}))});
 })();
