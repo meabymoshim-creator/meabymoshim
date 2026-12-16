@@ -28,7 +28,7 @@ let orderPlaced=false,profileLoad=0;
 function showSignedOut(){
  if(!authBox||!items.length||invalidItems.length)return;
  authBox.hidden=false;
- authBox.innerHTML='<h2>Sign in to continue</h2><p>Your MEA account keeps your orders and delivery details together.</p><a class="checkout-btn" href="account.html?return=checkout">SIGN IN TO YOUR ACCOUNT ↗</a>';
+ authBox.innerHTML='<h2>Create your MEA account first</h2><p>To place an order, please create an account or sign in. Your selected products will stay saved in your bag.</p><a class="checkout-btn" href="account.html?return=checkout">CREATE ACCOUNT / SIGN IN ↗</a>';
  if(content)content.hidden=true;
 }
 function showBlocked(message){
