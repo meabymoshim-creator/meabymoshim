@@ -37,6 +37,8 @@ try{bag=JSON.parse(localStorage.getItem("moshimBag")||"[]")}catch{bag=[]}
 bag.forEach(item=>{const p=products.find(product=>String(product.id)===String(item.id));if(p){item.productName=p.name;item.productPrice=Number(p.price)||0;item.productImage=(p.colorImages&&p.colorImages[item.color])||p.image||""}});
 try{localStorage.setItem("moshimBag",JSON.stringify(bag))}catch(_){}
 function money(n){return symbols[currency]+(n*rates[currency]).toLocaleString(currency==="INR"?"en-IN":"en-US",{minimumFractionDigits:currency==="INR"?0:2,maximumFractionDigits:currency==="INR"?0:2})}
+function meaSlug(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"piece"}
+function meaProductUrl(p){const raw=String(p.category||"").toLowerCase();const category=raw==="bras"?"bras":raw==="panties"?"panties":raw.includes("lingerie")?"lingerie-sets":"collection";return "/underwear/women/"+category+"/"+meaSlug(p.name)+"/MEA-"+encodeURIComponent(String(p.id))+".html"}
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.meaToastTimer);window.meaToastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function renderShopCategories(){
  const host=$("#shop-category-menu");if(!host)return;
@@ -87,7 +89,7 @@ function renderProducts(){
  const filters=$("#filters");
  if(filters)filters.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
  const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(!term||p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)));
- const cardMarkup=list.map(p=>'<article class="product-card"><a class="product-detail-link" href="product.html?id='+encodeURIComponent(p.id)+'" aria-label="View details for '+p.name+'"><div class="product-image"><img loading="lazy" src="'+(p.image||(p.images&&p.images[0])||"")+'" alt="'+p.name+'"><span class="product-tag">'+p.tag+'</span><span class="quick-view">VIEW DETAILS +</span></div><div class="product-meta"><h3>'+p.name+'</h3><p>'+p.category+'</p>'+colourSwatches(Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean),true)+'<div class="product-price">'+(p.oldPrice?'<del>'+money(p.oldPrice)+'</del>':'')+money(p.price)+'</div></div></a></article>').join("");
+ const cardMarkup=list.map(p=>'<article class="product-card"><a class="product-detail-link" href="'+meaProductUrl(p)+'" aria-label="View details for '+p.name+'"><div class="product-image"><img loading="lazy" src="'+(p.image||(p.images&&p.images[0])||"")+'" alt="'+p.name+'"><span class="product-tag">'+p.tag+'</span><span class="quick-view">VIEW DETAILS +</span></div><div class="product-meta"><h3>'+p.name+'</h3><p>'+p.category+'</p>'+colourSwatches(Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean),true)+'<div class="product-price">'+(p.oldPrice?'<del>'+money(p.oldPrice)+'</del>':'')+money(p.price)+'</div></div></a></article>').join("");
  grid.innerHTML=cardMarkup||'<p class="no-products">No pieces found. Try another search.</p>';
  clearInterval(productAutoScrollTimer);
  if(list.length>1){
@@ -120,8 +122,11 @@ function openQuick(id){activeProduct=products.find(p=>p.id===id);if(!activeProdu
 }
 function renderProductDetail(){
  const host=$("#product-detail");if(!host)return;
- const id=new URLSearchParams(location.search).get("id");
- const p=products.find(x=>String(x.id)===String(id));
+ const pathParts=decodeURIComponent(location.pathname).split("/").filter(Boolean);
+  const filePart=pathParts[pathParts.length-1]||"";
+  const pathId=(filePart.match(/^MEA-(.+)\.html$/i)||[])[1];
+  const id=new URLSearchParams(location.search).get("id")||pathId;
+  const p=products.find(x=>String(x.id)===String(id));
  if(!p){host.innerHTML='<div class="product-not-found"><p class="micro-label">MEA COLLECTION</p><h1>Piece not found.</h1><a class="underlined-link" href="collection.html">BACK TO COLLECTION ↗</a></div>';return}
  const colors=Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean);
  activeDetailColor=colors[0]||"";
