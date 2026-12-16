@@ -5,6 +5,66 @@ const cfg={apiKey:"AIzaSyCuT_HxREF5tHOeLOZMgyxR-IIhAE0d5yM",authDomain:"mea-stor
 const ADMIN="meabymoshim@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function restValue(v){
+ if(v===null)return {nullValue:null};
+ if(typeof v==="string")return {stringValue:v};
+ if(typeof v==="boolean")return {booleanValue:v};
+ if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+ if(Array.isArray(v))return {arrayValue:{values:v.map(restValue)}};
+ if(v&&typeof v==="object"){const fields={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)fields[k]=restValue(v[k])});return {mapValue:{fields}};}
+ return {nullValue:null};
+}
+function fromRestValue(v){
+ if(!v||typeof v!=="object")return null;
+ if("stringValue"in v)return v.stringValue;
+ if("integerValue"in v)return Number(v.integerValue);
+ if("doubleValue"in v)return Number(v.doubleValue);
+ if("booleanValue"in v)return v.booleanValue;
+ if("nullValue"in v)return null;
+ if("timestampValue"in v)return v.timestampValue;
+ if("arrayValue"in v)return (v.arrayValue.values||[]).map(fromRestValue);
+ if("mapValue"in v){const o={};Object.keys(v.mapValue.fields||{}).forEach(k=>o[k]=fromRestValue(v.mapValue.fields[k]));return o;}
+ return null;
+}
+function fromRestDocument(doc){
+ const out={};Object.keys(doc&&doc.fields||{}).forEach(k=>out[k]=fromRestValue(doc.fields[k]));
+ const name=String(doc&&doc.name||"");out.id=name.split("/").pop();return out;
+}
+async function restCall(path,token,options={}){
+ const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/(default)/documents/"+path+(options.query||"");
+ let response;
+ try{response=await fetch(url,{method:options.method||"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:options.body?JSON.stringify(options.body):undefined,signal:options.signal});}
+ catch(e){const x=new Error("Firestore HTTPS connection failed: "+(e&&e.message||"Network request failed."));x.code="mea/rest-network";throw x;}
+ let data={};try{data=await response.json()}catch(_){}
+ if(!response.ok){const status=data.error&&data.error.status||"HTTP_"+response.status;const e=new Error(data.error&&data.error.message||("Firestore REST request failed ("+response.status+")."));e.code=status==="PERMISSION_DENIED"?"permission-denied":status==="UNAUTHENTICATED"?"unauthenticated":status==="NOT_FOUND"?"not-found":status==="ALREADY_EXISTS"?"already-exists":status==="UNAVAILABLE"?"unavailable":"mea/rest-"+String(status).toLowerCase();throw e;}
+ return data;
+}
+async function restCreateOrder(uid,id,payload,token){
+ const path="customers/"+encodeURIComponent(uid)+"/orders/"+encodeURIComponent(id);
+ const body={fields:{}};Object.keys(payload).forEach(k=>{if(payload[k]!==undefined)body.fields[k]=restValue(payload[k])});
+ try{
+  await restCall(path,token,{method:"PATCH",query:"?currentDocument.exists=false",body});
+  return id;
+ }catch(e){
+  if(e.code!=="already-exists")throw e;
+  const existing=await restCall(path,token);
+  const saved=fromRestDocument(existing);
+  if(saved.uid===uid&&saved.id===id&&Number(saved.total)===Number(payload.total))return id;
+  throw Object.assign(new Error("This order ID already exists with different order details. Please contact MEA before retrying."),{code:"mea/order-id-conflict"});
+ }
+}
+async function restQueryOrders(token,uid){
+ const structuredQuery={from:[{collectionId:"orders",allDescendants:true}],orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],limit:200};
+ if(uid)structuredQuery.where={fieldFilter:{field:{fieldPath:"uid"},op:"EQUAL",value:{stringValue:uid}}};
+ const rows=await restCall(":runQuery",token,{method:"POST",body:{structuredQuery}});
+ return (Array.isArray(rows)?rows:[]).filter(x=>x.document).map(x=>fromRestDocument(x.document));
+}
+async function restUpdateOrder(uid,orderId,status,token){
+ const path="customers/"+encodeURIComponent(uid)+"/orders/"+encodeURIComponent(orderId);
+ const body={fields:{status:restValue(status),updatedAt:restValue(new Date().toISOString())}};
+ return restCall(path,token,{method:"PATCH",query:"?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt",body});
+}
+
 const OTHER_PHOTO_TARGETS={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],gift:["meaOther-gift",".gift-visual"]};
 function applyOtherPhotos(){
  let data={};try{data=JSON.parse(localStorage.getItem("meaOtherPhotos")||"{}")||{}}catch(_){}
@@ -55,26 +115,32 @@ const api={
    localStorage.setItem(pendingKey,JSON.stringify(pending));
   }
   const ref=db.collection("customers").doc(u.uid).collection("orders").doc(pending.id);
-  const payload={...order,uid:u.uid,email:u.email||"",status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  let timer;
+  const now=new Date().toISOString();
+  const payload={...order,uid:u.uid,email:u.email||"",status:"New",paymentMethod:"Cash on Delivery",createdAt:now,updatedAt:now};
   try{
-   // Use the SDK's default transport. Do not override Firestore host/long-polling settings.
-   await db.enableNetwork();
-   // Refresh the signed-in user's token before sending the protected write.
-   await u.getIdToken();
-   const write=ref.set(payload);
-   const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{
-    const e=new Error("Firestore did not confirm the order within 30 seconds. The order ID is saved for a safe retry; check Manage → Orders before trying again.");
-    e.code="mea/timeout";
-    reject(e);
-   },30000)});
-   await Promise.race([write,timeout]);
+   const token=await u.getIdToken();
+   // Use Firestore's authenticated HTTPS document API first. It still enforces
+   // the published Firestore Security Rules, but avoids a stalled SDK WebChannel.
+   await restCreateOrder(u.uid,pending.id,payload,token);
    localStorage.removeItem(pendingKey);
-   return ref.id;
-  }catch(e){
-   console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e);
-   throw e;
-  }finally{if(timer)clearTimeout(timer)}
+   return pending.id;
+  }catch(restError){
+   // Keep the SDK path as a fallback for browsers/networks where REST is blocked.
+   if(restError.code==="permission-denied"||restError.code==="unauthenticated"||restError.code==="mea/order-id-conflict")throw restError;
+   console.warn("MEA Firestore REST order save unavailable; trying SDK:",restError.code||restError.message);
+   let timer;
+   try{
+    await db.enableNetwork();
+    const write=ref.set(payload);
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error("Both Firestore HTTPS and SDK writes failed to confirm. Last HTTPS error: "+(restError.message||restError));e.code="mea/timeout";reject(e)},20000)});
+    await Promise.race([write,timeout]);
+    localStorage.removeItem(pendingKey);
+    return ref.id;
+   }catch(e){
+    console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e);
+    throw e;
+   }finally{if(timer)clearTimeout(timer)}
+  }
  },
  async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get();return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))},
  async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");await db.collection("customers").doc(customerUid).collection("orders").doc(orderId).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true},
