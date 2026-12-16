@@ -19,7 +19,23 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");se
 function status(id,t){const e=$(id);if(e)e.textContent=t}
 function validImage(f){return f&&["image/jpeg","image/png","image/webp"].includes(f.type)&&f.size<=25*1024*1024}
 function preview(files,target){const host=$(target);host.innerHTML="";files.forEach(f=>{const img=document.createElement("img");img.className="preview";img.src=URL.createObjectURL(f);host.appendChild(img)})}
-async function upload(file){const video=file.type.startsWith("video/");if(!video&&!validImage(file))throw Error("Choose JPG, PNG or WebP images under 25 MB.");const fd=new FormData();fd.append("file",file);fd.append("upload_preset",PRESET);const endpoint=video?"video":"image";const r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/"+endpoint+"/upload",{method:"POST",body:fd});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error?.message||"Media upload failed.");return d.secure_url}
+async function upload(file){
+ const video=file.type.startsWith("video/");
+ if(!video&&!validImage(file))throw Error("Choose JPG, PNG or WebP images under 25 MB.");
+ const fd=new FormData();fd.append("file",file);fd.append("upload_preset",PRESET);
+ const endpoint=video?"video":"image",controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),60000);
+ let response,data={};
+ try{
+  response=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/"+endpoint+"/upload",{method:"POST",body:fd,signal:controller.signal});
+  try{data=await response.json()}catch(_){}
+ }catch(e){
+  if(e&&e.name==="AbortError")throw Error("Photo upload timed out after 60 seconds. Please check the connection and try again.");
+  throw Error("Photo upload could not connect to Cloudinary: "+(e&&e.message||"Network error."));
+ }finally{clearTimeout(timer)}
+ if(!response.ok||!data.secure_url)throw Error(data.error?.message||("Cloudinary upload failed (HTTP "+response.status+")."));
+ return data.secure_url
+}
 function inspectHeroVideo(file){return new Promise((resolve,reject)=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);if(!Number.isFinite(v.duration)||v.duration>40)reject(Error("Video must be 40 seconds or shorter."));else if(Math.max(v.videoWidth,v.videoHeight)<1920||Math.min(v.videoWidth,v.videoHeight)<1080)reject(Error("Video must be Full HD (minimum 1920×1080 or 1080×1920)."));else resolve({duration:v.duration,width:v.videoWidth,height:v.videoHeight})};v.onerror=()=>reject(Error("Could not read this video file."));v.src=URL.createObjectURL(file)})}
 function photoTile(src,ratio,attrs,alt){const wrap=document.createElement("div");wrap.className="photo-tile ratio-"+ratio;const img=document.createElement("img");img.className="preview";img.alt=alt||"Photo preview";img.loading="eager";img.decoding="async";img.addEventListener("load",()=>{wrap.classList.add("preview-loaded");wrap.classList.remove("preview-error")},{once:true});img.addEventListener("error",()=>{wrap.classList.add("preview-error");let note=wrap.querySelector(".preview-error-note");if(!note){note=document.createElement("span");note.className="preview-error-note";note.textContent="IMAGE PREVIEW UNAVAILABLE";wrap.appendChild(note)}},{once:true});img.src=src;wrap.appendChild(img);if(attrs){const btn=document.createElement("button");btn.type="button";btn.className="image-cut";btn.textContent="×";btn.title="Remove this photo";btn.setAttribute("aria-label","Remove this photo");Object.entries(attrs).forEach(([k,v])=>{const prop=k.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());btn.dataset[prop]=String(v)});wrap.appendChild(btn)}return wrap}
 function renderFounderPhoto(){const host=$("#founderPhotoPreview");if(!host)return;host.innerHTML="";const src=founderPhotoFile?URL.createObjectURL(founderPhotoFile):founderPhoto;if(src)host.appendChild(photoTile(src,"4x5",{[founderPhotoFile?"remove-founder-pending":"remove-founder-saved"]:"1"},"Founder photo"));status("#founderPhotoStatus",founderPhotoFile?"New founder photo preview — press SAVE FOUNDER PHOTO to publish.":(founderPhoto?"A founder photo is saved and visible on the About page.":"No founder photo saved yet."));}
