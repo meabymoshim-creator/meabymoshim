@@ -122,10 +122,7 @@ function openQuick(id){activeProduct=products.find(p=>p.id===id);if(!activeProdu
 }
 function renderProductDetail(){
  const host=$("#product-detail");if(!host)return;
- const pathParts=decodeURIComponent(location.pathname).split("/").filter(Boolean);
-  const filePart=pathParts[pathParts.length-1]||"";
-  const pathId=(filePart.match(/^MEA-(.+)\.html$/i)||[])[1];
-  const id=new URLSearchParams(location.search).get("id")||pathId;
+ const id=new URLSearchParams(location.search).get("id");
   const p=products.find(x=>String(x.id)===String(id));
  if(!p){host.innerHTML='<div class="product-not-found"><p class="micro-label">MEA COLLECTION</p><h1>Piece not found.</h1><a class="underlined-link" href="collection">BACK TO COLLECTION ↗</a></div>';return}
  const colors=Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean);
