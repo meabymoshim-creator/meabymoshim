@@ -38,7 +38,7 @@ bag.forEach(item=>{const p=products.find(product=>String(product.id)===String(it
 try{localStorage.setItem("moshimBag",JSON.stringify(bag))}catch(_){}
 function money(n){return symbols[currency]+(n*rates[currency]).toLocaleString(currency==="INR"?"en-IN":"en-US",{minimumFractionDigits:currency==="INR"?0:2,maximumFractionDigits:currency==="INR"?0:2})}
 function meaSlug(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"piece"}
-function meaProductUrl(p){const raw=String(p.category||"").toLowerCase();const category=raw==="bras"?"bras":raw==="panties"?"panties":raw.includes("lingerie")?"lingerie-sets":"collection";return "/underwear/women/"+category+"/"+meaSlug(p.name)+"/MEA-"+encodeURIComponent(String(p.id))+".html"}
+function meaProductUrl(p){const raw=String(p.category||"").toLowerCase();const category=raw==="bras"?"bras":raw==="panties"?"panties":raw.includes("lingerie")?"lingerie-sets":"collection";return "/product/?id="+encodeURIComponent(String(p.id))}
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.meaToastTimer);window.meaToastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function renderShopCategories(){
  const host=$("#shop-category-menu");if(!host)return;
