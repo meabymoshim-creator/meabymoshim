@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const cfg={apiKey:"AIzaSyCuT_HxREF5tHOeLOZMgyxR-IIhAE0d5yM",authDomain:"mea-store-bymoshim.firebaseapp.com",projectId:"mea-store-bymoshim",storageBucket:"mea-store-bymoshim.firebasestorage.app",messagingSenderId:"541768353326",appId:"1:541768353326:web:2bf105783f95ba8e4701bf"};
-const ADMIN="meabymoshim@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
+const ADMIN="meabymoshim@gmail.com",DATABASE_ID="default",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function restValue(v){
@@ -31,12 +31,13 @@ function fromRestDocument(doc){
  const name=String(doc&&doc.name||"");const parts=name.split("/");out.id=parts.pop();const customerIndex=parts.lastIndexOf("customers");if(customerIndex>=0)out.customerUid=parts[customerIndex+1]||"";return out;
 }
 async function restCall(path,token,options={}){
- const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/(default)/documents"+(String(path).startsWith(":")?path:"/"+path)+(options.query||"");
+ const url="https://firestore.googleapis.com/v1/projects/"+cfg.projectId+"/databases/"+DATABASE_ID+"/documents"+(String(path).startsWith(":")?path:"/"+path)+(options.query||"");
  const controller=typeof AbortController!=="undefined"?new AbortController():null;
  const timer=controller?setTimeout(()=>controller.abort(),15000):null;
  let response;
  try{
-  response=await fetch(url,{method:options.method||"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:options.body?JSON.stringify(options.body):undefined,signal:controller?controller.signal:options.signal});
+  const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
+  response=await fetch(url,{method:options.method||"GET",headers,body:options.body?JSON.stringify(options.body):undefined,signal:controller?controller.signal:options.signal});
  }catch(e){
   const x=new Error("Firestore HTTPS connection failed: "+(e&&e.name==="AbortError"?"request timed out after 15 seconds":e&&e.message||"Network request failed."));
   x.code="mea/rest-network";throw x;
@@ -92,11 +93,10 @@ window.addEventListener("mea:catalogue-ready",applyOtherPhotos);
 window.addEventListener("mea:catalogue-updated",applyOtherPhotos);
 
 async function read(){
- if(!db){window.dispatchEvent(new CustomEvent("mea:catalogue-ready"));return;}
- try{const s=await db.collection("site").doc("catalogue").get();if(s.exists){const d=s.data()||{};let changed=false;
+ try{const doc=await restCall("site/catalogue",null);const d=fromRestDocument(doc);let changed=false;
  KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k)){const v=JSON.stringify(d[k]);if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);changed=true}}});
  if(changed)window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:d}));
- }}catch(e){console.warn("MEA catalogue sync:",e.message||e)}
+ }catch(e){console.warn("MEA catalogue sync:",e.message||e)}
  finally{window.dispatchEvent(new CustomEvent("mea:catalogue-ready"))}
 }
 const api={
@@ -122,11 +122,11 @@ const api={
   window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:clean}));
   return true
  },
- async customerSignUp(name,email,password,phone){await ready;const c=await auth.createUserWithEmailAndPassword(email,password);await c.user.updateProfile({displayName:name});await db.collection("customers").doc(c.user.uid).set({name,email,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});return c.user},
+ async customerSignUp(name,email,password,phone){await ready;const c=await auth.createUserWithEmailAndPassword(email,password);await c.user.updateProfile({displayName:name});const token=await c.user.getIdToken();await restCall("customers/"+encodeURIComponent(c.user.uid),token,{method:"PATCH",body:{fields:{name:restValue(name),email:restValue(email),phone:restValue(phone),createdAt:restValue(new Date().toISOString())}}});return c.user},
  async customerSignIn(email,password){await ready;const c=await auth.signInWithEmailAndPassword(email,password);return c.user},
  async customerSignInWithGoogle(){await ready;const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});try{const result=await auth.signInWithPopup(provider);return result.user}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(e.code)){await auth.signInWithRedirect(provider);return null}throw e}},
  async resetCustomerPassword(email){await ready;const value=String(email||"").trim();if(!value)throw Error("Enter your Gmail address first.");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))throw Error("Enter a valid email address.");return auth.sendPasswordResetEmail(value,{url:location.origin+"/account.html",handleCodeInApp:false})},
- async getCustomerProfile(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to continue.");const snap=await db.collection("customers").doc(u.uid).get();return snap.exists?snap.data():{name:u.displayName||"",email:u.email||""}},
+ async getCustomerProfile(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to continue.");const token=await u.getIdToken();try{return fromRestDocument(await restCall("customers/"+encodeURIComponent(u.uid),token))}catch(e){if(e.code==="not-found")return {name:u.displayName||"",email:u.email||""};throw e}},
  async customerSignOut(){await auth.signOut()},
  currentCustomer(){return auth&&auth.currentUser?auth.currentUser:null},
  onCustomerChange(callback){if(!auth)return ()=>{};return auth.onAuthStateChanged(callback)},
@@ -140,10 +140,9 @@ const api={
   let pending=null;
   try{pending=JSON.parse(localStorage.getItem(pendingKey)||"null")}catch(_){}
   if(!pending||!pending.id||JSON.stringify(pending.order)!==JSON.stringify(order)){
-   pending={id:db.collection("customers").doc(u.uid).collection("orders").doc().id,order};
+   pending={id:(window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID().replace(/-/g,""):("mea"+Date.now()+Math.random().toString(36).slice(2))),order};
    localStorage.setItem(pendingKey,JSON.stringify(pending));
   }
-  const ref=db.collection("customers").doc(u.uid).collection("orders").doc(pending.id);
   const now=new Date().toISOString();
   const payload={...order,uid:u.uid,email:u.email||"",status:"New",paymentMethod:"Cash on Delivery",createdAt:now,updatedAt:now};
   try{
@@ -154,30 +153,18 @@ const api={
    localStorage.removeItem(pendingKey);
    return pending.id;
   }catch(restError){
-   // Keep the SDK path as a fallback for browsers/networks where REST is blocked.
    if(restError.code==="permission-denied"||restError.code==="unauthenticated"||restError.code==="mea/order-id-conflict")throw restError;
-   console.warn("MEA Firestore REST order save unavailable; trying SDK:",restError.code||restError.message);
-   let timer;
-   try{
-    await db.enableNetwork();
-    const write=ref.set(payload);
-    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error("Both Firestore HTTPS and SDK writes failed to confirm. Last HTTPS error: "+(restError.message||restError));e.code="mea/timeout";reject(e)},20000)});
-    await Promise.race([write,timeout]);
-    localStorage.removeItem(pendingKey);
-    return ref.id;
-   }catch(e){
-    console.error("MEA Firestore order write error:",e.code||"unknown",e.message||e,"REST attempt:",restError.code||"unknown",restError.message||restError);
-    throw e;
-   }finally{if(timer)clearTimeout(timer)}
+   console.error("MEA Firestore REST order write failed:",restError.code||"unknown",restError.message||restError);
+   throw restError;
   }
  },
- async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");try{const snap=await db.collectionGroup("orders").orderBy("createdAt","desc").limit(200).get({source:"server"});return snap.docs.map(d=>({...d.data(),id:d.id,customerUid:d.ref.parent.parent?d.ref.parent.parent.id:""}))}catch(sdkError){console.warn("MEA SDK order list unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await auth.currentUser.getIdToken();return restQueryOrders(token,null)}},
- async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");try{await db.collection("customers").doc(customerUid).collection("orders").doc(orderId).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(sdkError){console.warn("MEA SDK order update unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await auth.currentUser.getIdToken();await restUpdateOrder(customerUid,orderId,status,token)}return true},
- async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");try{const s=await db.collection("customers").doc(u.uid).collection("orders").orderBy("createdAt","desc").get({source:"server"});return s.docs.map(d=>({id:d.id,...d.data()}))}catch(sdkError){console.warn("MEA SDK customer orders unavailable; trying authenticated REST:",sdkError.code||sdkError.message);const token=await u.getIdToken();return restQueryOrders(token,u.uid)}},
+ async listAllOrders(){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const token=await auth.currentUser.getIdToken();return restQueryOrders(token,null)},
+ async updateOrderStatus(customerUid,orderId,status){await ready;if(!admin||!admin.emailVerified||String(admin.email||"").toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const allowed=["New","Confirmed","Packed","Shipped","Delivered","Cancelled"];if(!allowed.includes(status))throw Error("Invalid order status.");if(!customerUid||!orderId)throw Error("Order reference is missing.");const token=await auth.currentUser.getIdToken();await restUpdateOrder(customerUid,orderId,status,token);return true},
+ async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");const token=await u.getIdToken();const result=await restCall("customers/"+encodeURIComponent(u.uid)+"/orders",token);return (result.documents||[]).map(fromRestDocument)},
  async refresh(){await ready;await read()}
 };
 window.MEACLOUD=api;
-const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db={};
 // Keep the Firestore SDK default transport; do not override host or polling settings.
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("MEA auth persistence:",e.message||e));auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});return true})();
 ready=boot;
