@@ -81,10 +81,12 @@
  const founderName=document.getElementById("mea-founder-name");
  const founderDescription=document.getElementById("mea-founder-description");
  function readSavedValue(key){try{const raw=localStorage.getItem(key);if(!raw)return "";try{return JSON.parse(raw)||""}catch(_){return raw}}catch(_){return ""}}
- function renderFounder(){const url=readSavedValue("meaFounderPhoto"),name=readSavedValue("meaFounderName"),description=readSavedValue("meaFounderDescription");const portrait=document.getElementById("mea-founder-portrait");if(founderSection){founderSection.style.display="grid";if(portrait)portrait.hidden=!url;if(url&&founderImage){if(founderImage.getAttribute("src")!==url)founderImage.src=url;founderImage.style.display="block"}if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
+ function renderFounder(){const url=String(readSavedValue("meaFounderPhoto")||"").trim(),name=readSavedValue("meaFounderName"),description=readSavedValue("meaFounderDescription");const portrait=document.getElementById("mea-founder-portrait");if(founderSection){founderSection.style.display="grid";if(portrait)portrait.hidden=!url;if(url&&founderImage){if(founderImage.getAttribute("src")!==url)founderImage.src=url;founderImage.style.display="block"}if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
+ async function loadFounderDirectly(){try{const response=await fetch("https://firestore.googleapis.com/v1/projects/mea-store-bymoshim/databases/default/documents/site/catalogue",{cache:"no-store"});if(!response.ok)throw new Error("Firestore returned "+response.status);const doc=await response.json(),fields=doc.fields||{};const photo=fields.meaFounderPhoto&&fields.meaFounderPhoto.stringValue||"";const name=fields.meaFounderName&&fields.meaFounderName.stringValue||"";const description=fields.meaFounderDescription&&fields.meaFounderDescription.stringValue||"";if(photo)localStorage.setItem("meaFounderPhoto",JSON.stringify(photo));if(name)localStorage.setItem("meaFounderName",JSON.stringify(name));if(description)localStorage.setItem("meaFounderDescription",JSON.stringify(description));renderFounder();if(!photo)console.warn("MEA founder photo is not present in Firestore site/catalogue.");}catch(error){console.warn("MEA founder photo direct sync failed:",error);}}
  renderFounder();
  window.addEventListener("mea:catalogue-ready",renderFounder,{once:true});
  window.addEventListener("mea:catalogue-updated",renderFounder);
+ loadFounderDirectly();
  const host=document.getElementById("about-photo-grid");
  function render(){
   let data=null;try{data=JSON.parse(localStorage.getItem("meaAboutPhotos")||"null")}catch(_){}
