@@ -28,5 +28,5 @@ jobs:
       - name: Parse HTML and CSS
         run: |
           set -e
-          npx --yes prettier@3 --parser html index.html about.html account.html admin.html checkout.html collection.html product.html privacy.html shipping-returns.html terms.html manage.html > /dev/null
+          npx --yes prettier@3 --parser html index.html 404.html about/index.html account/index.html admin/index.html checkout/index.html collection/index.html manage/index.html privacy/index.html product/index.html shipping-returns/index.html terms/index.html thank-you/index.html > /dev/null
           npx --yes prettier@3 --parser css styles.css > /dev/null
