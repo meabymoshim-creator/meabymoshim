@@ -28,11 +28,11 @@ let orderPlaced=false,profileLoad=0;
 function showSignedOut(){
  if(!authBox||!items.length||invalidItems.length)return;
  authBox.hidden=false;
- authBox.innerHTML='<h2>Create your MEA account first</h2><p>To place an order, please create an account or sign in. Your selected products will stay saved in your bag.</p><a class="checkout-btn" href="account.html?return=checkout'+(isBuyNow?'&amp;mode=buy-now':'')+'">CREATE ACCOUNT / SIGN IN ↗</a>';
+ authBox.innerHTML='<h2>Create your MEA account first</h2><p>To place an order, please create an account or sign in. Your selected products will stay saved in your bag.</p><a class="checkout-btn" href="account?return=checkout'+(isBuyNow?'&amp;mode=buy-now':'')+'">CREATE ACCOUNT / SIGN IN ↗</a>';
  if(content)content.hidden=true;
 }
 function showBlocked(message){
- if(authBox){authBox.hidden=false;authBox.innerHTML='<h2>Unable to continue</h2><p>'+esc(message)+'</p><a class="checkout-btn" href="collection.html">CONTINUE SHOPPING</a>';}
+ if(authBox){authBox.hidden=false;authBox.innerHTML='<h2>Unable to continue</h2><p>'+esc(message)+'</p><a class="checkout-btn" href="collection">CONTINUE SHOPPING</a>';}
  if(content)content.hidden=true;
 }
 async function showCustomer(user){
@@ -84,7 +84,7 @@ form?.addEventListener("submit",async e=>{
   orderPlaced=true;
   localStorage.removeItem("meaBuyNow");
   if(!isBuyNow)localStorage.removeItem("moshimBag");
-  location.href="thank-you.html?order="+encodeURIComponent(id);
+  location.href="thank-you?order="+encodeURIComponent(id);
  }catch(err){
   const code=String(err?.code||"").toLowerCase();
   const message=code.includes("permission-denied")?"Firebase security rules blocked this order (permission-denied). Check the published rules and signed-in customer UID.":
