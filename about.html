@@ -80,7 +80,7 @@
  const founderImage=document.getElementById("mea-founder-photo");
  const founderName=document.getElementById("mea-founder-name");
  const founderDescription=document.getElementById("mea-founder-description");
- function renderFounder(){let url="",name="",description="";try{url=localStorage.getItem("meaFounderPhoto")||"";name=localStorage.getItem("meaFounderName")||"";description=localStorage.getItem("meaFounderDescription")||""}catch(_){}const portrait=document.getElementById("mea-founder-portrait");if(founderSection){founderSection.style.display="grid";if(portrait)portrait.hidden=!url;if(url)founderImage.src=url;if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
+ function readSavedValue(key){try{const raw=localStorage.getItem(key);if(!raw)return "";try{return JSON.parse(raw)||""}catch(_){return raw}}catch(_){return ""}}\n function renderFounder(){const url=readSavedValue("meaFounderPhoto"),name=readSavedValue("meaFounderName"),description=readSavedValue("meaFounderDescription");const portrait=document.getElementById("mea-founder-portrait");if(founderSection){founderSection.style.display="grid";if(portrait)portrait.hidden=!url;if(url&&founderImage){if(founderImage.getAttribute("src")!==url)founderImage.src=url;founderImage.style.display="block"}if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
  renderFounder();
  window.addEventListener("mea:catalogue-ready",renderFounder,{once:true});
  window.addEventListener("mea:catalogue-updated",renderFounder);
