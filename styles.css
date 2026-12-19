@@ -1380,3 +1380,9 @@ body.mea-editorial .site-header.mea-header .mea-header-actions .bag-toggle svg{
  .mea-editorial .search-panel .search-panel-monogram{flex-basis:38px!important;width:38px!important;height:36px!important}
  .mea-editorial .search-panel input{font-size:18px!important}
 }
+
+
+/* Homepage hero: replace the oversized MEA text with the official favicon mark. */
+.mea-editorial .mea-hero .hero-center-mark{width:min(42vw,260px);display:flex;align-items:center;justify-content:center;text-align:center;text-shadow:none}
+.mea-editorial .mea-hero .hero-favicon-mark{display:block;width:clamp(112px,18vw,196px);height:auto;max-height:220px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96}
+@media(max-width:700px){.mea-editorial .mea-hero .hero-center-mark{width:72vw}.mea-editorial .mea-hero .hero-favicon-mark{width:clamp(105px,31vw,158px);max-height:180px}}
