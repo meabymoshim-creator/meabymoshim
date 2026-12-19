@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<base href="/">
+<base href="/"><!-- MEA-clean-route-redirect --><script>(function(){var p=location.pathname;var pages=["about","account","admin","checkout","collection","manage","privacy","product","shipping-returns","terms","thank-you"];if(p==="/index.html"){location.replace("/"+location.search+location.hash);return;}var old=p.match(/^\/(about|account|admin|checkout|collection|manage|privacy|product|shipping-returns|terms|thank-you)\.html$/i);if(old){location.replace("/"+old[1].toLowerCase()+"/"+location.search+location.hash);return;}if(pages.indexOf(p.replace(/^\/+|\/+$/g,""))>=0&&!p.endsWith("/")){location.replace("/"+p.replace(/^\/+|\/+$/g,"")+"/"+location.search+location.hash);return;}var product=p.match(/(?:^|\/)MEA-(\d+)\.html$/i);if(product){location.replace("/product/?id="+encodeURIComponent(product[1]));return;}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Discover MEA bras, panties and lingerie sets. Intimates, considered.">
 <title>Product Details — MEA</title>
@@ -229,7 +229,7 @@ body.product-detail-page-body .detail-size-guide-close{position:absolute;right:1
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js" defer></script>
 <script src="mea-cloud.js?v=mea-password-reset-20261216-1" defer></script>
-<script src="app.js?v=mea-clean-product-url-20261216-1" defer></script>
+<script src="app.js?v=mea-clean-routing-20261219-1" defer></script>
 <script>(function(){var link=document.getElementById("mea-owner-manage");if(!link)return;function update(e){link.style.display=e&&e.detail&&e.detail.admin?"":"none"}window.addEventListener("mea:admin-state",update);if(window.MEACLOUD&&window.MEACLOUD.admin)link.style.display="";})();</script>
 <div class="mea-contact-backdrop" id="mea-contact-backdrop" aria-hidden="true">
  <section class="mea-contact-card" role="dialog" aria-modal="true" aria-labelledby="mea-contact-title">
