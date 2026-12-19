@@ -1359,3 +1359,24 @@ body.mea-editorial .site-header.mea-header .mea-header-actions .bag-toggle svg{
   stroke:currentColor!important;
   transition:stroke .35s ease!important;
 }
+
+
+/* Official interlocking MEA monogram in the centered navbar and search bar. */
+.mea-header .mea-wordmark{display:flex!important;align-items:center!important;justify-content:center!important;width:72px!important;height:58px!important;padding:0!important;margin:0 auto!important;overflow:visible!important}
+.mea-header .mea-wordmark .mea-monogram{display:block!important;width:62px!important;height:56px!important;max-width:none!important;object-fit:contain!important;filter:invert(1)!important;transition:filter .35s ease,transform .35s ease!important}
+.mea-header.is-scrolled .mea-wordmark .mea-monogram{filter:none!important}
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-wordmark .mea-monogram{filter:invert(1)!important}
+.mea-editorial.collection-page-body .mea-header .mea-wordmark .mea-monogram{filter:none!important}
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .mea-wordmark .mea-monogram{filter:none!important}
+.mea-editorial.collection-page-body .mea-header.is-scrolled .mea-wordmark .mea-monogram{filter:none!important}
+.mea-editorial .search-panel{align-items:center!important;gap:18px!important}
+.mea-editorial .search-panel .search-panel-monogram{display:block!important;flex:0 0 48px!important;width:48px!important;height:44px!important;object-fit:contain!important;filter:none!important}
+.mea-editorial.mea-dark-theme .search-panel .search-panel-monogram{filter:invert(1)!important}
+.mea-editorial .search-panel input{min-width:0!important}
+@media(max-width:640px){
+ .mea-header .mea-wordmark{width:54px!important;height:48px!important}
+ .mea-header .mea-wordmark .mea-monogram{width:50px!important;height:45px!important}
+ .mea-editorial .search-panel{gap:10px!important;padding:16px 4vw!important}
+ .mea-editorial .search-panel .search-panel-monogram{flex-basis:38px!important;width:38px!important;height:36px!important}
+ .mea-editorial .search-panel input{font-size:18px!important}
+}
