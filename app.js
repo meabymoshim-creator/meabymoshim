@@ -45,7 +45,7 @@ function renderShopCategories(){
  const list=Array.isArray(categories)?categories:[];
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const all='<a class="shop-all-link" href="/collection/">ALL PIECES</a>';
- const items=list.map(c=>'<a href="collection?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("");
+ const items=list.map(c=>'<a href="/collection/?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("");
  host.innerHTML=all+items;
 }
 function renderCategoryFilters(){
@@ -68,7 +68,7 @@ function renderFeaturedCategories(){
   const p=products.find(x=>x.category===c&&(x.image||(x.images&&x.images[0])));
   const src=categoryCovers&&categoryCovers[c] ? categoryCovers[c] : (p?(p.image||(p.images&&p.images[0])):fallback[i%fallback.length]);
   const safe=String(c).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  return '<a class="category-tile" href="collection?category='+encodeURIComponent(c)+'"><img src="'+src+'" alt="'+safe+' collection" loading="lazy" decoding="async"><span class="category-name">'+safe.toUpperCase()+'</span><span class="category-explore">EXPLORE ↗</span></a>';
+  return '<a class="category-tile" href="/collection/?category='+encodeURIComponent(c)+'"><img src="'+src+'" alt="'+safe+' collection" loading="lazy" decoding="async"><span class="category-name">'+safe.toUpperCase()+'</span><span class="category-explore">EXPLORE ↗</span></a>';
  }).join("")||'<p class="no-products">Explore the MEA collection soon.</p>';
 }
 function colourHex(name){
