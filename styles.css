@@ -1427,3 +1427,39 @@ body.product-detail-page-body .detail-stock-note{display:none}
 body.product-detail-page-body .detail-colour-select{display:block;width:100%;max-width:320px;min-height:42px;padding:0 38px 0 12px;border:1px solid #d8d8d8;border-radius:3px;background-color:#fff;color:#252525;font:400 13px Arial,Helvetica,sans-serif;cursor:pointer;appearance:auto}
 body.product-detail-page-body .detail-colour-select:focus,body.product-detail-page-body .detail-size-block select:focus{outline:1px solid #333;outline-offset:2px}
 body.product-detail-page-body .detail-colours{margin:17px 0 22px}
+
+
+/* Mobile homepage editorial photos: show the complete uploaded image without cropping. */
+@media(max-width:700px){
+  .mea-editorial .editorial-story .story-image,
+  .mea-editorial .new-wave-image,
+  .mea-editorial .gift-visual{
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+    background:#171717;
+  }
+  .mea-editorial .editorial-story .story-image img,
+  .mea-editorial .new-wave-image img,
+  .mea-editorial .gift-visual img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+  .mea-editorial .mea-manifesto{
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:4/5!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-backdrop img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#171717;
+  }
+}
