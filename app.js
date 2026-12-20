@@ -128,8 +128,7 @@ function renderProductDetail(){
  const colors=Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean);
  activeDetailColor=colors[0]||"";
  const colorImages=p.colorImages&&typeof p.colorImages==="object"?p.colorImages:{};
- const colourPhotoList=v=>Array.isArray(v)?v.filter(Boolean):v?[v]:[];const productPhotoList=[...new Set([p.image,...(Array.isArray(p.images)?p.images:[]),mainProductImage].filter(Boolean))];const photosForColor=c=>{const assigned=colourPhotoList(colorImages[c]);return [...new Set((assigned.length?assigned:productPhotoList).filter(Boolean))].slice(0,20)};
- const mainProductImage=p.mainProductImage||"";const initialPhotos=photosForColor(activeDetailColor);
+ const mainProductImage=p.mainProductImage||"";const colourPhotoList=v=>Array.isArray(v)?v.filter(Boolean):v?[v]:[];const productPhotoList=[...new Set([p.image,...(Array.isArray(p.images)?p.images:[]),mainProductImage].filter(Boolean))];const photosForColor=c=>{const assigned=colourPhotoList(colorImages[c]);return [...new Set((assigned.length?assigned:productPhotoList).filter(Boolean))].slice(0,20)};const initialPhotos=photosForColor(activeDetailColor);
  let currentPhotos=initialPhotos,activeGalleryIndex=0,lightboxIndex=0;
  const sizes=Array.isArray(p.sizes)?p.sizes:[];
  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
