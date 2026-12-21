@@ -1463,3 +1463,50 @@ body.product-detail-page-body .detail-colours{margin:17px 0 22px}
     background:#171717;
   }
 }
+
+
+/* Mobile manifesto photo: use its natural image ratio so no grey letterbox bands appear. */
+@media(max-width:700px){
+  .mea-editorial .mea-manifesto{
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+    position:relative!important;
+    background:#171717!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-backdrop{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-backdrop img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    object-fit:initial!important;
+    object-position:center!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-overlay{
+    position:absolute!important;
+    inset:0!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-mark{
+    top:50%!important;
+    left:50%!important;
+  }
+  .mea-editorial .mea-manifesto .manifesto-copy{
+    position:absolute!important;
+    top:50%!important;
+    left:50%!important;
+    transform:translate(-50%,-50%)!important;
+    width:min(100%,530px)!important;
+    max-width:530px!important;
+    box-sizing:border-box!important;
+    padding:18px!important;
+  }
+}
