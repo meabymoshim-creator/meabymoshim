@@ -6,3 +6,4 @@ Disallow: /checkout/
 Disallow: /account/
 
 Sitemap: https://meabymoshim.in/sitemap.xml
+Sitemap: https://meabymoshim.in/sitemap-products.xml
