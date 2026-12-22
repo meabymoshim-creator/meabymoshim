@@ -73,8 +73,8 @@ jobs:
 
             const urls = ids.map(id => {
               const loc = 'https://meabymoshim.in/product/?id=' + encodeURIComponent(id);
-              return '  <url>\\n    <loc>' + loc + '</loc>\\n  </url>';
-            }).join('\\n');
+              return '  <url>\n    <loc>' + loc + '</loc>\n  </url>';
+            }).join('\n');
 
             const xml = [
               '<?xml version="1.0" encoding="UTF-8"?>',
@@ -82,7 +82,7 @@ jobs:
               urls,
               '</urlset>',
               ''
-            ].join('\\n');
+            ].join('\n');
 
             fs.writeFileSync('sitemap-products.xml', xml, 'utf8');
             console.log(`Generated sitemap-products.xml with ${ids.length} product URLs.`);
