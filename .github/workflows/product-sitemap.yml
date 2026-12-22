@@ -1,0 +1,104 @@
+name: Generate MEA product sitemap
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+  push:
+    paths:
+      - "mea-cloud.js"
+      - ".github/workflows/product-sitemap.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mea-product-sitemap
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap from the public Firestore catalogue
+        env:
+          FIRESTORE_PROJECT_ID: mea-store-bymoshim
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const project = process.env.FIRESTORE_PROJECT_ID;
+          const endpoint = `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/site/catalogue`;
+
+          function readValue(value) {
+            if (!value || typeof value !== 'object') return null;
+            if ('stringValue' in value) return value.stringValue;
+            if ('integerValue' in value) return value.integerValue;
+            if ('doubleValue' in value) return value.doubleValue;
+            if ('booleanValue' in value) return value.booleanValue;
+            if ('nullValue' in value) return null;
+            if ('mapValue' in value) {
+              const result = {};
+              for (const [key, child] of Object.entries(value.mapValue.fields || {})) {
+                result[key] = readValue(child);
+              }
+              return result;
+            }
+            if ('arrayValue' in value) {
+              return (value.arrayValue.values || []).map(readValue);
+            }
+            return null;
+          }
+
+          async function main() {
+            const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+            if (!response.ok) {
+              throw new Error(`Firestore catalogue request failed: HTTP ${response.status} ${await response.text()}`);
+            }
+            const document = await response.json();
+            const products = readValue(document.fields?.meaProducts);
+            if (!Array.isArray(products)) {
+              throw new Error('Firestore catalogue does not contain the expected meaProducts array; refusing to publish an empty sitemap.');
+            }
+
+            const ids = [...new Set(products
+              .filter(product => product && product.id !== undefined && product.id !== null && String(product.id).trim() !== '')
+              .map(product => String(product.id).trim()))];
+
+            if (products.length > 0 && ids.length === 0) {
+              throw new Error('Products were found but none had an id; refusing to publish an empty sitemap.');
+            }
+
+            const urls = ids.map(id => {
+              const loc = 'https://meabymoshim.in/product/?id=' + encodeURIComponent(id);
+              return '  <url>\\n    <loc>' + loc + '</loc>\\n  </url>';
+            }).join('\\n');
+
+            const xml = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+              urls,
+              '</urlset>',
+              ''
+            ].join('\\n');
+
+            fs.writeFileSync('sitemap-products.xml', xml, 'utf8');
+            console.log(`Generated sitemap-products.xml with ${ids.length} product URLs.`);
+          }
+
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Publish updated product sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap-products.xml
+          if git diff --cached --quiet; then
+            echo "Product sitemap is already up to date."
+          else
+            git commit -m "chore: refresh MEA product sitemap"
+            git push
+          fi
