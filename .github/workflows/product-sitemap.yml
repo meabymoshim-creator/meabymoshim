@@ -3,7 +3,7 @@ name: Generate MEA product sitemap
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "19 2 * * *"
   push:
     paths:
       - "mea-cloud.js"
