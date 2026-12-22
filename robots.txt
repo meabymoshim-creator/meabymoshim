@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /manage/
+Disallow: /checkout/
+Disallow: /account/
+
+Sitemap: https://meabymoshim.in/sitemap.xml
